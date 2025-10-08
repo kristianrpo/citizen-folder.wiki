@@ -29,7 +29,20 @@ Here you can see a summary of all functional requirements, if you want to detail
 | **FR-25** | Metadata Queries and Analysis | Allows authorized analysts to perform metadata queries and analytics without accessing document content. |
 | **FR-26** | Authentication and Secure Access | Enables users to register and log in through the platform or external IdP (SSO/eID), ensuring verified identity, session control, and secure access to their folders. |
 
-# 2.
+# 2. Non-Functional Requirements
+Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and operational expectations that guide architecture, scalability, performance, and reliability.
+
+| ID | Title | Summary / Quality Description |
+|----|--------|--------------------------------|
+| **NFR-01** | Capacity Model & Usage Hypotheses | Defines expected user load and usage patterns. Compares planned vs. actual usage through dashboards and quarterly reviews. Enables scaling guides when growth exceeds 3× sustained traffic. |
+| **NFR-02** | Availability 99.99% (Auth/OIDC, PKI, Discovery, Certified Downloads) | Ensures Tier-0 services (login, signatures, discovery, certified downloads) remain almost always up. Includes regional health checks, no-downtime deploys, and isolation from lower tiers. |
+| **NFR-03** | Continuity (RTO ≤ 30 min, RPO ≤ 5 min; Certified Docs Durability 11×9) | Guarantees disaster recovery and data durability. Metadata and certified documents have separate recovery paths; zero loss for certified data. |
+| **NFR-04** | Authentication Latency p95 ≤ 300 ms / p99 ≤ 600 ms | Sets strict latency targets for authentication endpoints. Requires load tests, tracing, and caching of slow external validations. |
+| **NFR-05** | Download ≤ 2 s p95 (≤10 MB); Streaming for >10 MB | Delivers small files within 2 s p95; larger ones via streaming/chunked transfer. Enforces separation between metadata and binary serving. |
+| **NFR-06** | Unlimited Retention (Certified Docs); Quota for Non-Certified | Keeps certified documents forever with WORM storage. Applies per-user quotas and alerts for non-certified ones, with streaming for large transfers. |
+| **NFR-07** | Granularity Policy (Cohesion / Volatility) | Guides when to split or merge services. Decisions recorded in ADRs; review based on change rate (≥3× in 3 months) or SLA differences. |
+| **NFR-08** | Operator → Operator Transfer p95 ≤ 10 s (25 MB), Idempotent | Transfers up to 25 MB must complete in ≤ 10 s p95 with retries and deduplication. Uses dead-letter queue and alerts for failed messages. |
+
 # 3.
 # 4. Context Diagram
 The following context diagram represents the **external interactions** of the *Citizen Folder System (Operator)* with all relevant actors in its ecosystem.  
