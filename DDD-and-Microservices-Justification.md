@@ -392,11 +392,11 @@ Each context defines a consistent model and ubiquitous language boundary.
 ---
 
 ## 4. Visual – Component Interaction (per DDD)
-## 4.1. Image
+### 4.1. Image
 ![DDD diagram](https://github.com/user-attachments/assets/7a5a9729-7cd4-4b1e-a5bd-ca4db649fb09)
 (Open image in new window and zoom-in to detail all components related)
 
-## 4.2. Mermaid code
+### 4.2. Mermaid code
 ```
 ---
 config:
