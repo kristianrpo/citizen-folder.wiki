@@ -32,18 +32,31 @@ Here you can see a summary of all functional requirements, if you want to detail
 # 2. Non-Functional Requirements
 Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and operational expectations that guide architecture, scalability, performance, and reliability.
 
-| ID | Title | Summary / Quality Description |
-|----|--------|--------------------------------|
-| **NFR-01** | Capacity Model & Usage Hypotheses | Defines expected user load and usage patterns. Compares planned vs. actual usage through dashboards and quarterly reviews. Enables scaling guides when growth exceeds 3× sustained traffic. |
-| **NFR-02** | Availability 99.99% (Auth/OIDC, PKI, Discovery, Certified Downloads) | Ensures Tier-0 services (login, signatures, discovery, certified downloads) remain almost always up. Includes regional health checks, no-downtime deploys, and isolation from lower tiers. |
-| **NFR-03** | Continuity (RTO ≤ 30 min, RPO ≤ 5 min; Certified Docs Durability 11×9) | Guarantees disaster recovery and data durability. Metadata and certified documents have separate recovery paths; zero loss for certified data. |
-| **NFR-04** | Authentication Latency p95 ≤ 300 ms / p99 ≤ 600 ms | Sets strict latency targets for authentication endpoints. Requires load tests, tracing, and caching of slow external validations. |
-| **NFR-05** | Download ≤ 2 s p95 (≤10 MB); Streaming for >10 MB | Delivers small files within 2 s p95; larger ones via streaming/chunked transfer. Enforces separation between metadata and binary serving. |
-| **NFR-06** | Unlimited Retention (Certified Docs); Quota for Non-Certified | Keeps certified documents forever with WORM storage. Applies per-user quotas and alerts for non-certified ones, with streaming for large transfers. |
-| **NFR-07** | Granularity Policy (Cohesion / Volatility) | Guides when to split or merge services. Decisions recorded in ADRs; review based on change rate (≥3× in 3 months) or SLA differences. |
-| **NFR-08** | Operator → Operator Transfer p95 ≤ 10 s (25 MB), Idempotent | Transfers up to 25 MB must complete in ≤ 10 s p95 with retries and deduplication. Uses dead-letter queue and alerts for failed messages. |
+ID | Title | Summary / Description
+-- | -- | --
+NFR-01 | Capacity and Scalability Model | The system must define expected user load and usage patterns. It should include mechanisms to monitor real usage and compare it against planned capacity, allowing proactive scaling when usage significantly increases.
+NFR-02 | High Availability Architecture | Tier-0 services (authentication, signatures, discovery, and certified downloads) must be architected for high availability and resilience. Deployments must support regional redundancy, health checks, and isolation from lower-priority services.
+NFR-03 | Business Continuity and Disaster Recovery | The platform must ensure disaster recovery and data durability for both metadata and certified documents. Recovery procedures must be defined, tested, and documented to minimize downtime and data loss.
+NFR-04 | Performance and Responsiveness | The system must provide responsive user interactions, particularly in authentication and access flows. Design should include performance testing, request tracing, and caching mechanisms for slow dependencies.
+NFR-05 | Efficient File Delivery | The system must optimize file delivery by separating metadata and binary serving. Large files should use efficient transfer mechanisms such as streaming or chunked transfer.
+NFR-06 | Data Retention and Storage Policy | Certified documents must be stored permanently using tamper-proof storage. Non-certified documents must follow a defined quota policy, including usage alerts and efficient handling of large transfers.
+NFR-07 | Service Granularity and Modularity Policy | The system must include guidelines to decide when to split or merge services. These decisions should be justified in Architecture Decision Records (ADRs) based on factors such as cohesion, volatility, and SLA differences.
+NFR-08 | Reliable Data Transfer Between Operators | The system must ensure reliable, idempotent data transfer between operators. It should include mechanisms for retries, deduplication, and handling failed messages through dead-letter queues or equivalent recovery workflows.
 
-# 3.
+# 3. Quality of Service (QoS) Targets
+This table defines the measurable Quality of Service (QoS) targets associated with the system’s non-functional requirements. Each QoS entry specifies a quantifiable performance, reliability, or capacity metric that ensures the system meets its expected operational standards.
+
+ID | Title | QoS Description
+-- | -- | --
+QoS-01 | Capacity Growth Threshold | System must provide scaling guidance when sustained traffic increases by more than 3× compared to baseline usage.
+QoS-02 | Service Availability | Tier-0 services (Auth/OIDC, PKI, Discovery, Certified Downloads) must maintain 99.99% availability with regional redundancy and zero-downtime deployments.
+QoS-03 | Continuity and Durability Targets | Recovery Time Objective (RTO) ≤ 30 min, Recovery Point Objective (RPO) ≤ 5 min. Certified document durability must reach 11×9 (99.999999999%).
+QoS-04 | Authentication Performance | Authentication endpoints must achieve p95 ≤ 300 ms and p99 ≤ 600 ms latency under expected load.
+QoS-05 | File Delivery Performance | Files ≤ 10 MB must be downloadable within 2 s p95; files > 10 MB must be delivered via streaming or chunked transfer.
+QoS-06 | Data Retention Policy | Certified documents have unlimited retention using WORM storage. Non-certified documents must follow defined quota limits with usage alerts.
+QoS-07 | Service Review Criteria | Service boundaries must be re-evaluated when a component’s change rate exceeds 3× within 3 months or when SLA differences emerge.
+QoS-08 | Operator Data Transfer Performance | Transfers up to 25 MB must complete within 10 s p95. Transfers must be idempotent, with retry and deduplication mechanisms in place.
+
 # 4. Context Diagram
 The following context diagram represents the **external interactions** of the *Citizen Folder System (Operator)* with all relevant actors in its ecosystem.  
 It describes the **information flows** entering and leaving the platform without exposing any internal logic or microservice implementation details.
