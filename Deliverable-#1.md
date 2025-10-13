@@ -1,5 +1,4 @@
-# 1. Functional Requirements — Microservices Architecture
-
+# 1. Functional Requirements
 Aligned to the final container diagram with four core services.
 
 ---
