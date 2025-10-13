@@ -1,33 +1,84 @@
-# 1. Functional Requirements
-Here you can see a summary of all functional requirements, if you want to detail them, open the [backlog](https://github.com/users/kristianrpo/projects/7).
+# 1. Functional Requirements — Microservices Architecture
+
+Aligned to the final container diagram with four core services.
+
+---
+
+## 1) Identity & Authentication
+
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
-| **FR-01** | Citizen Sign-Up and Identity Verification | Allows a citizen to register with a chosen operator and have their identity verified through the Civil Registry, creating their official Citizen Folder. |
-| **FR-02** | Single Affiliation and Operator Transfer | Ensures each citizen belongs to only one operator at a time and can transfer their folder and documents to another operator when needed. |
-| **FR-03** | Immutable Folder Email / Account | Assigns a unique, permanent folder email address to each citizen that remains unchanged across operators for document delivery and notifications. |
-| **FR-04** | Store Documents in the Citizen’s Folder | Enables citizens to permanently store documents in their folder with integrity checks, access controls, and full audit trails. |
-| **FR-05** | List, Search, and Download Documents with Metadata | Allows citizens to browse, filter, and download documents with their metadata for easy access and traceability. |
-| **FR-06** | Enforce Size Policy for Certified vs. Non-Certified Documents | Lets operators enforce configurable storage limits on non-certified documents while exempting certified ones. |
-| **FR-07** | Persist Mandatory Metadata on Ingest | Ensures every ingested document includes required metadata such as type, issuer, and issue/received dates. |
-| **FR-08** | Validate Signatures and Mark Certification Status | Validates digital signatures on documents and marks them as certified or non-certified accordingly. |
-| **FR-09** | Replace Temporary Document with Official Certified Version | Allows a citizen to replace a temporary document with its certified version while preserving version history. |
-| **FR-10** | Discover Citizen’s Operator via Centralizer | Enables operators to query the Central Registry to identify which operator manages a citizen’s folder. |
-| **FR-11** | Send Signed Document + Metadata to Another Operator | Allows operators to send signed documents and metadata directly to another operator for delivery to the citizen’s folder. |
-| **FR-12** | Receive and Store Incoming Operator-to-Operator Transfer | Allows operators to receive, validate, and store documents transferred from another operator into the citizen’s folder. |
-| **FR-13** | Notify Citizen of Events in the Folder | Sends notifications to citizens for important folder events (new documents, petitions, replacements, etc.) through multiple channels. |
-| **FR-14** | Create and Send a Package to an Entity with Operator | Enables citizens to assemble and send a package of documents to an entity that has an operator (operator-to-operator delivery). |
-| **FR-15** | Send a Package to an Entity without Operator (Email) | Allows citizens to send document packages to non-integrated entities through email while maintaining auditability. |
-| **FR-16** | Entity Creates a Documents Request (Petition) to a Citizen | Enables entities to create petitions requesting specific documents from citizens for processes or verifications. |
-| **FR-17** | Citizen Authorizes or Denies a Petition | Gives citizens the ability to authorize or reject document requests in petitions, maintaining full control of data sharing. |
-| **FR-18** | Provide Temporary (Non-Certified) Document | Allows citizens to upload temporary, non-certified documents to proceed with processes while awaiting official versions. |
-| **FR-19** | Track Petition Status (Citizen and Entity Views) | Lets citizens and entities track the progress and current state (pending, partial, fulfilled, denied) of each petition. |
-| **FR-20** | Document Access and Permission Management | Allows citizens to configure and manage who can view, download, or request their stored documents. |
-| **FR-21** | Citizen Requests Official Documents from Entities | Enables citizens to formally request new official or certified documents from issuing entities through their operator. |
-| **FR-22** | Company Uses Premium Service to Manage PQRS Cases | Allows companies subscribed to Premium services to open and manage PQRS cases linked to citizen folders. |
-| **FR-23** | Register Company for Premium PQRS Service | Enables verified companies to register for the Premium PQRS service and gain access to case management features. |
-| **FR-24** | Email-Based Document Ingestion | Allows citizens to receive and automatically store documents sent to their immutable folder email address. |
-| **FR-25** | Metadata Queries and Analysis | Allows authorized analysts to perform metadata queries and analytics without accessing document content. |
-| **FR-26** | Authentication and Secure Access | Enables users to register and log in through the platform or external IdP (SSO/eID), ensuring verified identity, session control, and secure access to their folders. |
+| **FR-A01** | Login (Internal) | User authenticates with email/username + password. System validates credentials and issues **access token (JWT or opaque)** and **refresh token**. **AC:** valid → 200 + tokens; invalid → 401; audit login event. |
+| **FR-A02** | Logout (Current Session) | User ends the current session. **AC:** access token revoked/blacklisted; next calls → 401; audit logout. |
+| **FR-A03** | Logout All Sessions | User terminates **all** active sessions across devices. **AC:** all tokens revoked; audit single “logout-all”. |
+| **FR-A04** | Refresh / Rotate Tokens | Exchange refresh token for a new access token; rotate refresh token. **AC:** valid & unused → 200 + new pair; reused/expired → 401; rotation enforced. |
+| **FR-A05** | RBAC Enforcement | APIs enforce roles **Citizen**/**Admin** (and future roles). **AC:** insufficient role → 403; permitted → 200. |
+| **FR-A06** | Sign-Up + Identity Verification | New user registers via internal form. System verifies identity (email verification and/or ID check) and creates baseline profile. **AC:** duplicate → 409; success → profileId + audit. |
+| **FR-A07** | Account Deletion (User-initiated) | User deletes account after strong re-auth. **AC:** invalidate sessions; emit `UserDeleted`; block if legal hold; audit irreversible marker. |
+| **FR-A08** | Key Management & JWKS | Service signs JWTs with managed keys; exposes `/.well-known/jwks.json`; supports key rotation. **AC:** old keys accepted until grace window ends; rotation event logged. |
+| **FR-A09** | Throttling & Lockout | Rate-limit login attempts and temporarily lock accounts on repeated failures. **AC:** N consecutive failures → 423/429; audit throttling events. |
+| **FR-A10** | Token Introspection/Revocation | Validate/kill opaque or JWT tokens via cache/DB. **AC:** revoked token → 401; propagation < T seconds; audit revocation. |
+
+---
+
+## 2) Affiliation Management
+
+| ID | User Story Name | Summary / Functional Description |
+|----|------------------|----------------------------------|
+| **FR-F01** | List Eligible Operators | Citizen requests operator list and eligibility info. Service may query **Operator Connectivity** to enrich eligibility. **AC:** paginated; filters by region/type; 200. |
+| **FR-F02** | Create Affiliation (Citizen→Operator) | Citizen requests affiliation with an operator. **AC:** valid → `PENDING_VERIFICATION`; duplicate active pair → 409; emits `AffiliationRequested`. |
+| **FR-F03** | Verify Eligibility | Validate citizen/operator eligibility (via **Operator Connectivity** if needed). **AC:** eligible → proceed; ineligible → 422 with reason; audit decision. |
+| **FR-F04** | Approve/Reject Transfer (Admin) | Admin approves/rejects operator transfer requests. **AC:** approve → `APPROVED` + event; reject → `REJECTED` + reason; idempotent via `requestId`. |
+| **FR-F05** | Confirm/Cancel by Citizen | Citizen confirms or cancels a pending affiliation/transfer. **AC:** confirm → `ACTIVE`; cancel → `CANCELLED`; emits event. |
+| **FR-F06** | Remove Affiliation | Citizen/Admin removes an active affiliation. **AC:** status `REMOVED` (or soft-delete); emits `AffiliationRemoved`; 404 if not found. |
+| **FR-F07** | Get Affiliation Status | Retrieve current status and history (timestamps, actor, reason). **AC:** 200 with timeline; 404 if not found. |
+| **FR-F08** | Request Document Manifest | For an active affiliation, request document **manifest** (pre-signed GETs) from **Document Lifecycle**. **AC:** returns list with expiry; invalid/unauthorized affiliation → 403/409. |
+| **FR-F09** | Events: Produce & Consume | Produce `Affiliation*` events (requested/approved/rejected/removed). Consume **Operator Connectivity** outcomes and update status. **AC:** at-least-once; idempotent by `eventId`; durable offset. |
+| **FR-F10** | Pagination & Filtering | List affiliations by status, operator, date. **AC:** page/size; default sort `createdAt`; totals returned. |
+
+---
+
+## 3) Operator Connectivity
+
+| ID | User Story Name | Summary / Functional Description |
+|----|------------------|----------------------------------|
+| **FR-O01** | Registry Lookup | Query central registry (MINTIC) or external operator systems for citizen/operator records. **AC:** 202 accepted job or 200 sync (if fast); standardized result payload; audit request. |
+| **FR-O02** | Operator Registration | Submit/create registration records in external registries. **AC:** accepted → job `PENDING`; success → `COMPLETED`; failure → `FAILED` with provider code; emit `ConnectivityResult`. |
+| **FR-O03** | Initiate Transfer | Execute operator transfer operations with external systems. **AC:** idempotent by `idempotencyKey`; state transitions recorded; emits result event. |
+| **FR-O04** | Registry Deletion | Request deletion in external registry (where policy allows). **AC:** success → `COMPLETED`; blocked by policy → 409 + reason; audit. |
+| **FR-O05** | Work Queue Processing | Jobs enqueued with payload + `idempotencyKey`; worker updates states: `PENDING` → `RUNNING` → `RETRIED`* → `COMPLETED`/`FAILED`. **AC:** max retries with backoff; dead-letter on exhaustion. |
+| **FR-O06** | Resiliency (Retry/Backoff/Circuit) | Automatic retry with exponential backoff; circuit breaker for unstable endpoints. **AC:** open circuit returns 503 with `Retry-After`; metrics exposed. |
+| **FR-O07** | Result Publication | Publish normalized results to event bus for consumers (Affiliation Mgmt, etc.). **AC:** exactly-once effect via dedupe key; delivery confirmed. |
+| **FR-O08** | Audit & Trace | Persist external calls (endpoint, payload hash, status, latency, correlationId). **AC:** searchable by correlationId; PII scrubbed per policy. |
+| **FR-O09** | Secrets & Credentials | Manage per-operator API keys/certs securely. **AC:** rotation without downtime; access scoped by operator; audit access. |
+
+---
+
+## 4) Document Lifecycle
+
+| ID | User Story Name | Summary / Functional Description |
+|----|------------------|----------------------------------|
+| **FR-D01** | Request Upload URL | User requests **pre-signed PUT** for a new document or version. **AC:** return URL + expiry; enforce size/type policy. |
+| **FR-D02** | Commit Upload | After upload, client commits; system persists metadata pointer, **server-side hash**, size, `versionId`. **AC:** incomplete upload → 422; success → `DocumentUploaded` audit/event. |
+| **FR-D03** | Validate Mandatory Metadata | On ingest/commit, validate: `documentType, issuer, issueDate, receivedDate, checksum/hash, size, mimeType`. **AC:** missing/invalid → 400 with field errors. |
+| **FR-D04** | List Documents (Paginated) | List documents in the citizen’s folder. **AC:** page/size; default sort `createdAt`; totals returned. |
+| **FR-D05** | Filter / Search Documents | Filter by type, issuer, date range, `certificationStatus`; keyword on title/notes. **AC:** combined filters supported. |
+| **FR-D06** | Download URL | Generate **pre-signed GET** for a document/version. **AC:** URL + expiry; RBAC & ownership enforced; audit download issued. |
+| **FR-D07** | Delete Document/Version | Delete an entire document or a specific version. **AC:** soft-delete + audit; 404 if missing; block if `certified` and policy forbids → 409. |
+| **FR-D08** | Versioning | New uploads can create new versions; previous versions immutable. **AC:** `versionId` increments; latest pointer updated; history queryable. |
+| **FR-D09** | Authenticate / Verify | Verify integrity/signature of a document (hash/signature). **AC:** valid → `AUTHENTIC`; invalid → `TAMPERED`; record result & timestamp. |
+| **FR-D10** | Manifests & Snapshots | Generate **manifest** (list of pre-signed GETs + metadata) for an affiliation or time range. **AC:** includes hash + expiry; shared via Affiliation Mgmt on request. |
+| **FR-D11** | Events: Produce | Publish `DocumentUploaded`, `DocumentDeleted`, `DocumentVerified` to the event bus. **AC:** at-least-once; idempotent by `eventId`. |
+| **FR-D12** | Storage Policies | Enforce content-type/size policy, retention windows, and encryption at rest. **AC:** violations → 422/413; server-side encryption required. |
+
+---
+
+### Cross-Cutting Notes
+- **Observability:** Correlation IDs from gateway → services → queue → events; structured logs & metrics.
+- **Idempotency:** All state-changing operations accept an `Idempotency-Key`; duplicates are safe.
+- **Error Model:** 200/201, 202 (async accepted), 400/401/403/409/422, 429/503 (throttle/circuit).
+- **Security & Privacy:** Minimize PII in events/logs; audit sensitive actions; least-privilege for DB and service accounts.
+
 
 # 2. Non-Functional Requirements
 Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and operational expectations that guide architecture, scalability, performance, and reliability.
