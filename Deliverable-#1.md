@@ -4,7 +4,7 @@ Aligned to the final container diagram with four core services.
 
 ---
 
-## 1) Identity & Authentication
+## 1.1 Identity & Authentication
 
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
@@ -21,7 +21,7 @@ Aligned to the final container diagram with four core services.
 
 ---
 
-## 2) Affiliation Management
+## 1.2 Affiliation Management
 
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
@@ -38,7 +38,7 @@ Aligned to the final container diagram with four core services.
 
 ---
 
-## 3) Operator Connectivity
+## 1.3 Operator Connectivity
 
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
@@ -54,7 +54,7 @@ Aligned to the final container diagram with four core services.
 
 ---
 
-## 4) Document Lifecycle
+## 1.4 Document Lifecycle
 
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
