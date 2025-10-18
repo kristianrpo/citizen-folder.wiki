@@ -41,7 +41,6 @@ Aligned to the final container diagram with four core services.
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
 | **FR-O01** | Registry Lookup | Query central registry (MINTIC) or external operator systems for citizen/operator records. **AC:** 202 accepted job or 200 sync (if fast); standardized result payload; audit request. |
-| **FR-O02** | Operator Registration | Submit/create registration records in external registries. **AC:** accepted → job `PENDING`; success → `COMPLETED`; failure → `FAILED` with provider code; emit `ConnectivityResult`. |
 | **FR-O03** | Initiate Transfer | Execute operator transfer operations with external systems. **AC:** idempotent by `idempotencyKey`; state transitions recorded; emits result event. |
 | **FR-O04** | Registry Deletion | Request deletion in external registry (where policy allows). **AC:** success → `COMPLETED`; blocked by policy → 409 + reason; audit. |
 | **FR-O05** | Work Queue Processing | Jobs enqueued with payload + `idempotencyKey`; worker updates states: `PENDING` → `RUNNING` → `RETRIED`* → `COMPLETED`/`FAILED`. **AC:** max retries with backoff; dead-letter on exhaustion. |
@@ -49,6 +48,12 @@ Aligned to the final container diagram with four core services.
 | **FR-O07** | Result Publication | Publish normalized results to event bus for consumers (Affiliation Mgmt, etc.). **AC:** exactly-once effect via dedupe key; delivery confirmed. |
 | **FR-O08** | Audit & Trace | Persist external calls (endpoint, payload hash, status, latency, correlationId). **AC:** searchable by correlationId; PII scrubbed per policy. |
 | **FR-O09** | Secrets & Credentials | Manage per-operator API keys/certs securely. **AC:** rotation without downtime; access scoped by operator; audit access. |
+| **FR-O10** | Register Citizen | Endpoint `POST /apis/registerCitizen` to register a citizen in the system or operator registry. **AC:** validates payload; returns 201 with citizen ID; emits `CitizenRegistered` event; audit entry created. |
+| **FR-O11** | Unregister Citizen | Endpoint `DELETE /apis/unregisterCitizen` to remove a citizen from registry. **AC:** 200 on success; 404 if not found; emits `CitizenUnregistered` event; audit removal action. |
+| **FR-O12** | Authenticate Document | Endpoint `PUT /apis/authenticateDocument` to verify or authenticate a document associated with a citizen. **AC:** returns authentication result (`AUTHENTIC`/`TAMPERED`); emits `DocumentAuthenticated` event. |
+| **FR-O13** | Validate Citizen | Endpoint `GET /apis/validateCitizen/{id}` to validate citizen status in registry. **AC:** returns verification status (`VALID`, `NOT_FOUND`, `SUSPENDED`); 404 if unknown. |
+| **FR-O14** | Get Operators | Endpoint `GET /apis/getOperators` to list registered operators or external registry connections. **AC:** returns list with `operatorId`, `name`, and `status`; paginated; 200 on success. |
+
 
 ---
 
