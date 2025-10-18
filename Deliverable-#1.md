@@ -90,28 +90,26 @@ Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and
 ID | Title | Summary / Description
 -- | -- | --
 NFR-01 | Capacity and Scalability Model | The system must define expected user load and usage patterns. It should include mechanisms to monitor real usage and compare it against planned capacity, allowing proactive scaling when usage significantly increases.
-NFR-02 | High Availability Architecture | Tier-0 services (authentication, signatures, discovery, and certified downloads) must be architected for high availability and resilience. Deployments must support regional redundancy, health checks, and isolation from lower-priority services.
+NFR-02 | High Availability Architecture | Tier-0 services (authentication, affiliation, operator connectivity, and docuemnts management) must be architected for high availability and resilience. Deployments must support regional redundancy, health checks, and isolation from lower-priority services.
 NFR-03 | Business Continuity and Disaster Recovery | The platform must ensure disaster recovery and data durability for both metadata and certified documents. Recovery procedures must be defined, tested, and documented to minimize downtime and data loss.
 NFR-04 | Performance and Responsiveness | The system must provide responsive user interactions, particularly in authentication and access flows. Design should include performance testing, request tracing, and caching mechanisms for slow dependencies.
 NFR-05 | Efficient File Delivery | The system must optimize file delivery by separating metadata and binary serving. Large files should use efficient transfer mechanisms such as streaming or chunked transfer.
-NFR-06 | Data Retention and Storage Policy | Certified documents must be stored permanently using tamper-proof storage. Non-certified documents must follow a defined quota policy, including usage alerts and efficient handling of large transfers.
-NFR-07 | Service Granularity and Modularity Policy | The system must include guidelines to decide when to split or merge services. These decisions should be justified in Architecture Decision Records (ADRs) based on factors such as cohesion, volatility, and SLA differences.
-NFR-08 | Reliable Data Transfer Between Operators | The system must ensure reliable, idempotent data transfer between operators. It should include mechanisms for retries, deduplication, and handling failed messages through dead-letter queues or equivalent recovery workflows.
+NFR-06 | Service Granularity and Modularity Policy | The system must include guidelines to decide when to split or merge services. These decisions should be justified in Architecture Decision Records (ADRs) based on factors such as cohesion, volatility, and SLA differences.
+NFR-07 | Reliable Data Transfer Between Operators | The system must ensure reliable, idempotent data transfer between operators. It should include mechanisms for retries, deduplication, and handling failed messages through dead-letter queues or equivalent recovery workflows.
 
-# 3. Quality of Service (QoS) Targets
+# 3. Quality of Service (QoS) Targets (Associated to Non-functional Requirements)
 This table defines the measurable Quality of Service (QoS) targets associated with the system’s non-functional requirements. Each QoS entry specifies a quantifiable performance, reliability, or capacity metric that ensures the system meets its expected operational standards.
 
 
 ID | Title | QoS Description
 -- | -- | --
 QoS-01 | Capacity & Scalability (NFR-01) | To fulfill NFR-01 – Capacity and Scalability Model, the system must trigger scaling actions or planning when sustained traffic increases by more than 3× the defined baseline usage.
-QoS-02 | High Availability Targets (NFR-02) | To meet NFR-02 – High Availability Architecture, Tier-0 services (Auth/OIDC, PKI, Discovery, Certified Downloads) must maintain 99.99% availability, support regional redundancy, and achieve zero-downtime deployments.
-QoS-03 | Continuity & Durability Metrics (NFR-03) | To ensure compliance with NFR-03 – Business Continuity and Disaster Recovery, the system must achieve RTO ≤ 30 min and RPO ≤ 5 min, with certified document durability reaching 11×9 (99.999999999%).
+QoS-02 | High Availability Targets (NFR-02) | To meet NFR-02 – High Availability Architecture, Tier-0 services (Auth, Documents, Affiliation, Operator Connectivity) must maintain 99.99% availability, support regional redundancy, and achieve zero-downtime deployments.
+QoS-03 | Continuity & Durability Metrics (NFR-03) | To ensure compliance with NFR-03 – Business Continuity and Disaster Recovery, the system must achieve RTO ≤ 30 min and RPO ≤ 5 min, with certified document durability reaching (99.9%).
 QoS-04 | Authentication Responsiveness (NFR-04) | In alignment with NFR-04 – Performance and Responsiveness, authentication endpoints must achieve p95 ≤ 300 ms and p99 ≤ 600 ms latency under expected load.
 QoS-05 | File Delivery Efficiency (NFR-05) | To comply with NFR-05 – Efficient File Delivery, files ≤ 10 MB must download within 2 s (p95), and files > 10 MB must use streaming or chunked transfer for delivery.
-QoS-06 | Retention & Storage Compliance (NFR-06) | To satisfy NFR-06 – Data Retention and Storage Policy, certified documents must have unlimited retention using WORM storage, while non-certified files must follow quota limits and usage alerts.
-QoS-07 | Service Modularity Review (NFR-07) | To implement NFR-07 – Service Granularity and Modularity Policy, service boundaries must be re-evaluated when a component’s change rate exceeds 3× within 3 months or when SLA differences appear.
-QoS-08 | Reliable Operator Data Transfers (NFR-08) | To uphold NFR-08 – Reliable Data Transfer Between Operators, transfers up to 25 MB must complete within 10 s (p95) and remain idempotent, with retry and deduplication mechanisms in place.
+QoS-06 | Service Modularity Review (NFR-06) | To implement NFR-06 – Service Granularity and Modularity Policy, service boundaries must be re-evaluated when a component’s change rate exceeds 3× within 3 months or when SLA differences appear.
+QoS-07 | Reliable Operator Data Transfers (NFR-07) | To uphold NFR-07 – Reliable Data Transfer Between Operators, transfers up to 25 MB must complete within 10 s (p95) and remain idempotent, with retry and deduplication mechanisms in place.
 
 # 4. Context Diagram
 The following context diagram represents the **external interactions** of the *Citizen Folder System (Operator)* with all relevant actors in its ecosystem.  
