@@ -95,16 +95,17 @@ NFR-08 | Reliable Data Transfer Between Operators | The system must ensure relia
 # 3. Quality of Service (QoS) Targets
 This table defines the measurable Quality of Service (QoS) targets associated with the system’s non-functional requirements. Each QoS entry specifies a quantifiable performance, reliability, or capacity metric that ensures the system meets its expected operational standards.
 
+
 ID | Title | QoS Description
 -- | -- | --
-QoS-01 | Capacity Growth Threshold | System must provide scaling guidance when sustained traffic increases by more than 3× compared to baseline usage.
-QoS-02 | Service Availability | Tier-0 services (Auth/OIDC, PKI, Discovery, Certified Downloads) must maintain 99.99% availability with regional redundancy and zero-downtime deployments.
-QoS-03 | Continuity and Durability Targets | Recovery Time Objective (RTO) ≤ 30 min, Recovery Point Objective (RPO) ≤ 5 min. Certified document durability must reach 11×9 (99.999999999%).
-QoS-04 | Authentication Performance | Authentication endpoints must achieve p95 ≤ 300 ms and p99 ≤ 600 ms latency under expected load.
-QoS-05 | File Delivery Performance | Files ≤ 10 MB must be downloadable within 2 s p95; files > 10 MB must be delivered via streaming or chunked transfer.
-QoS-06 | Data Retention Policy | Certified documents have unlimited retention using WORM storage. Non-certified documents must follow defined quota limits with usage alerts.
-QoS-07 | Service Review Criteria | Service boundaries must be re-evaluated when a component’s change rate exceeds 3× within 3 months or when SLA differences emerge.
-QoS-08 | Operator Data Transfer Performance | Transfers up to 25 MB must complete within 10 s p95. Transfers must be idempotent, with retry and deduplication mechanisms in place.
+QoS-01 | Capacity & Scalability (NFR-01) | To fulfill NFR-01 – Capacity and Scalability Model, the system must trigger scaling actions or planning when sustained traffic increases by more than 3× the defined baseline usage.
+QoS-02 | High Availability Targets (NFR-02) | To meet NFR-02 – High Availability Architecture, Tier-0 services (Auth/OIDC, PKI, Discovery, Certified Downloads) must maintain 99.99% availability, support regional redundancy, and achieve zero-downtime deployments.
+QoS-03 | Continuity & Durability Metrics (NFR-03) | To ensure compliance with NFR-03 – Business Continuity and Disaster Recovery, the system must achieve RTO ≤ 30 min and RPO ≤ 5 min, with certified document durability reaching 11×9 (99.999999999%).
+QoS-04 | Authentication Responsiveness (NFR-04) | In alignment with NFR-04 – Performance and Responsiveness, authentication endpoints must achieve p95 ≤ 300 ms and p99 ≤ 600 ms latency under expected load.
+QoS-05 | File Delivery Efficiency (NFR-05) | To comply with NFR-05 – Efficient File Delivery, files ≤ 10 MB must download within 2 s (p95), and files > 10 MB must use streaming or chunked transfer for delivery.
+QoS-06 | Retention & Storage Compliance (NFR-06) | To satisfy NFR-06 – Data Retention and Storage Policy, certified documents must have unlimited retention using WORM storage, while non-certified files must follow quota limits and usage alerts.
+QoS-07 | Service Modularity Review (NFR-07) | To implement NFR-07 – Service Granularity and Modularity Policy, service boundaries must be re-evaluated when a component’s change rate exceeds 3× within 3 months or when SLA differences appear.
+QoS-08 | Reliable Operator Data Transfers (NFR-08) | To uphold NFR-08 – Reliable Data Transfer Between Operators, transfers up to 25 MB must complete within 10 s (p95) and remain idempotent, with retry and deduplication mechanisms in place.
 
 # 4. Context Diagram
 The following context diagram represents the **external interactions** of the *Citizen Folder System (Operator)* with all relevant actors in its ecosystem.  
