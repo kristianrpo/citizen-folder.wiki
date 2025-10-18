@@ -38,22 +38,20 @@ Aligned to the final container diagram with four core services.
 
 ## 1.3 Operator Connectivity
 
-| ID | User Story Name | Summary / Functional Description |
-|----|------------------|----------------------------------|
-| **FR-O01** | Registry Lookup | Query central registry (MINTIC) or external operator systems for citizen/operator records. **AC:** 202 accepted job or 200 sync (if fast); standardized result payload; audit request. |
-| **FR-O03** | Initiate Transfer | Execute operator transfer operations with external systems. **AC:** idempotent by `idempotencyKey`; state transitions recorded; emits result event. |
-| **FR-O04** | Registry Deletion | Request deletion in external registry (where policy allows). **AC:** success → `COMPLETED`; blocked by policy → 409 + reason; audit. |
-| **FR-O05** | Work Queue Processing | Jobs enqueued with payload + `idempotencyKey`; worker updates states: `PENDING` → `RUNNING` → `RETRIED`* → `COMPLETED`/`FAILED`. **AC:** max retries with backoff; dead-letter on exhaustion. |
-| **FR-O06** | Resiliency (Retry/Backoff/Circuit) | Automatic retry with exponential backoff; circuit breaker for unstable endpoints. **AC:** open circuit returns 503 with `Retry-After`; metrics exposed. |
-| **FR-O07** | Result Publication | Publish normalized results to event bus for consumers (Affiliation Mgmt, etc.). **AC:** exactly-once effect via dedupe key; delivery confirmed. |
-| **FR-O08** | Audit & Trace | Persist external calls (endpoint, payload hash, status, latency, correlationId). **AC:** searchable by correlationId; PII scrubbed per policy. |
-| **FR-O09** | Secrets & Credentials | Manage per-operator API keys/certs securely. **AC:** rotation without downtime; access scoped by operator; audit access. |
-| **FR-O10** | Register Citizen | Endpoint `POST /apis/registerCitizen` to register a citizen in the system or operator registry. **AC:** validates payload; returns 201 with citizen ID; emits `CitizenRegistered` event; audit entry created. |
-| **FR-O11** | Unregister Citizen | Endpoint `DELETE /apis/unregisterCitizen` to remove a citizen from registry. **AC:** 200 on success; 404 if not found; emits `CitizenUnregistered` event; audit removal action. |
-| **FR-O12** | Authenticate Document | Endpoint `PUT /apis/authenticateDocument` to verify or authenticate a document associated with a citizen. **AC:** returns authentication result (`AUTHENTIC`/`TAMPERED`); emits `DocumentAuthenticated` event. |
-| **FR-O13** | Validate Citizen | Endpoint `GET /apis/validateCitizen/{id}` to validate citizen status in registry. **AC:** returns verification status (`VALID`, `NOT_FOUND`, `SUSPENDED`); 404 if unknown. |
-| **FR-O14** | Get Operators | Endpoint `GET /apis/getOperators` to list registered operators or external registry connections. **AC:** returns list with `operatorId`, `name`, and `status`; paginated; 200 on success. |
-
+ID | User Story / Functional Area | Updated Summary / Functional Description
+-- | -- | --
+FR-O01 | Registry Lookup | Query external registries (e.g., MINTIC Central Registry or external Operator APIs) for citizen/operator information. The system handles the call asynchronously if needed. AC: Returns 202 Accepted for queued jobs or 200 OK if resolved immediately; standardized result payload with registry metadata; all lookups persisted and auditable via correlationId.
+FR-O02 | Operator Registration | Submit new operator or citizen registration records to external systems through /apis/registerCitizen or equivalent. AC: Request is enqueued with state PENDING; successful execution sets state COMPLETED; failures set FAILED with provider error code; emits ConnectivityResult event on completion; idempotent by idempotencyKey.
+FR-O03 | Operator Transfer | Execute operator transfer workflows (ownership or affiliation transfer) across registries. AC: Each transfer job deduplicated via idempotencyKey; full state transitions tracked (PENDING → RUNNING → COMPLETED/FAILED); emits standardized result event to Event Bus; supports retry/backoff for transient errors.
+FR-O04 | Registry Deletion | Request deletion of operator or citizen entries in external registries (when allowed by external policy). AC: Successful deletions return COMPLETED; policy-denied operations return 409 Conflict with standardized reason; all actions logged and auditable; supports replay on transient errors.
+FR-O05 | Work Queue Processing | Handle all integration jobs asynchronously via the Work Queue. Workers read persisted jobs, transition states, and invoke external APIs. AC: Jobs stored with payload + idempotencyKey; state machine transitions: PENDING → RUNNING → RETRY → COMPLETED/FAILED; max retry count with exponential backoff; failed jobs moved to Dead Letter Queue after exhaustion.
+FR-O06 | Resiliency (Retry / Backoff / Circuit Breaker) | Ensure reliability when external APIs become unstable or unavailable. AC: Automatic retry with exponential backoff; circuit breaker trips on repeated external failures (returns 503 Retry-After to callers); metrics exposed for retry count, circuit state, and job latency; external failures do not block incoming requests (requests accepted into queue).
+FR-O07 | Result Publication | Publish normalized job outcomes to the Event Bus for downstream consumers (e.g., Affiliation Management, Document Lifecycle). AC: Each published result includes job ID, external provider response, and correlation ID; deduplication ensures exactly-once delivery using delivery token; delivery confirmation required; queued if Event Bus unavailable.
+FR-O08 | Audit & Traceability | Record all external calls (endpoint, payload hash, execution result, latency, correlationId) for traceability and debugging. AC: Each operation logged with timestamp and state; searchable by correlationId or idempotencyKey; PII masked per data retention policy; failures annotated with external provider code and reason.
+FR-O09 | Secrets & Credentials Management | Securely manage per-operator API credentials, certificates, and tokens for external integrations. AC: Supports credential rotation without downtime; access is scoped to operator context; credentials stored encrypted and audited on read/write; unauthorized access attempts logged and alerted.
+FR-O10 | Offline Continuity / Deferred Execution | Continue accepting requests when external systems or RabbitMQ are unavailable. AC: Requests accepted and stored as PENDING; background workers resume processing automatically when connectivity is restored; maintains job order and idempotency; system ensures eventual consistency.
+FR-O11 | Event Consumption | Consume internal events (e.g., from Affiliation Management or Document Lifecycle) to trigger integration workflows. AC: Subscribed topics mapped to job types (e.g., affiliation.created → citizen.register); events persisted before processing; deduplication enforced by event ID.
+FR-O12 | Job Introspection & Monitoring | Expose APIs (e.g., /operator/jobs) and metrics for job inspection, filtering, and observability. AC: Returns job states, attempt count, and timestamps; exposes metrics via Prometheus; allows querying by type/state/date for operational insight.
 
 ---
 
