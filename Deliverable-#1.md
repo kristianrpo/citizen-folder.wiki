@@ -1,5 +1,5 @@
 # 1. Functional Requirements
-Aligned to the final container diagram with four core services. [clickhere to detail requirements](https://github.com/users/kristianrpo/projects/7/views/1)
+Aligned to the final container diagram with four core services. [click here to detail requirements](https://github.com/users/kristianrpo/projects/7/views/1)
 
 ---
 
@@ -83,7 +83,7 @@ FR-O12 | Job Introspection & Monitoring | Expose APIs (e.g., /operator/jobs) and
 
 
 # 2. Non-Functional Requirements
-Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and operational expectations that guide architecture, scalability, performance, and reliability. [clickhere to detail requirements](https://github.com/users/kristianrpo/projects/7/views/1)
+Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and operational expectations that guide architecture, scalability, performance, and reliability. [click here to detail requirements](https://github.com/users/kristianrpo/projects/7/views/1)
 
 ID | Title | Summary / Description
 -- | -- | --
@@ -219,4 +219,9 @@ The administrative actor supervises and approves data transfers, affiliation upd
 
 **Outbound:**
 - Approve or deny transfer
+
 - Transfer status updates (associated with affiliations)
+
+## 5. Containers Diagram (C4) - Draft
+![ADVANCE ARCHITECTURES - Copy of CONTIANER DIAGRAM (C4 PHASE #2) (9)](https://github.com/user-attachments/assets/7103553d-4c80-4812-9beb-1510c3b93714)
+
