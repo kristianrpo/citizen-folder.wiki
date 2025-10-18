@@ -28,7 +28,6 @@ Aligned to the final container diagram with four core services.
 | **FR-F03** | Verify Eligibility | Validate citizen/operator eligibility (via **Operator Connectivity**). **AC:** eligible → proceed; ineligible → 422 with reason; audit decision. |
 | **FR-F04** | Approve/Reject Transfer (Admin) | Admin approves/rejects operator transfer requests. **AC:** approve → `APPROVED` + event; reject → `REJECTED` + reason; idempotent via `requestId`. |
 | **FR-F05** | Confirm/Cancel by Operator | Operator confirms or cancels a pending affiliation/transfer. **AC:** confirm → `AFFILIATED`; cancel → `CANCELLED`; emits event. |
-
 | **FR-F06** | Remove Affiliation | Citizen/Admin removes an active affiliation. **AC:** affiliation and associated citizen record are permanently deleted from the database; emits `AffiliationRemoved`; 404 if not found. |
 | **FR-F07** | Get Affiliation Status | Retrieve current status of an affiliation. **AC:** 200 with current status; 404 if not found. |
 | **FR-F08** | Request Document Manifest | For an active affiliation, request document **manifest** (pre-signed GETs) from **Document Lifecycle**. **AC:** returns list with expiry; invalid/unauthorized affiliation → 403/409. |
