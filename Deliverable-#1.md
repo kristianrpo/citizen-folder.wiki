@@ -111,12 +111,129 @@ QoS-05 | File Delivery Efficiency (NFR-05) | To comply with NFR-05 – Efficient
 QoS-06 | Service Modularity Review (NFR-06) | To implement NFR-06 – Service Granularity and Modularity Policy, service boundaries must be re-evaluated when a component’s change rate exceeds 3× within 3 months or when SLA differences appear.
 QoS-07 | Reliable Operator Data Transfers (NFR-07) | To uphold NFR-07 – Reliable Data Transfer Between Operators, transfers up to 25 MB must complete within 10 s (p95) and remain idempotent, with retry and deduplication mechanisms in place.
 
-# 4. Context Diagram
-The following context diagram represents the **external interactions** of the *Citizen Folder System (Operator)* with all relevant actors in its ecosystem.  
-It describes the **information flows** entering and leaving the platform without exposing any internal logic or microservice implementation details.
+
+# 4. Context Diagram Explanation
 
 ![ADVANCE ARCHITECTURES - CONTEXT DIAGRAM (C4 PHASE #1)](https://github.com/user-attachments/assets/f2d2cc62-5d14-4c9d-a491-39c5232fa746)
 
+
+The **Citizen Folder System (Operator)** acts as the central platform that enables interactions between citizens, government entities, identity providers, and external operators.  
+This context diagram illustrates all **external actors** and the **information flows** that connect them to the system.  
+It focuses exclusively on the *inputs* and *outputs* (data exchanges) without exposing any internal processing or technical architecture.
+
+---
+
 ## 4.1. Overview
 
-## 4.2. Main External Actors
+The Citizen Folder System is responsible for managing digital citizen records, authenticating user identities, verifying documents, and synchronizing citizen registration data across connected entities.  
+Each external actor interacts with the platform through specific data flows — requests, responses, or status updates — as described below.
+
+---
+
+## Main External Actors and Interactions
+
+### CITIZEN
+Citizens are the primary users of the system. They can register, authenticate, and manage their personal documents within the Citizen Folder platform.
+
+**Inbound (to Operator):**
+- Sign-up / Login request (identity data)
+- Upload or delete document
+- Request document authenticity verification
+- Request operator transfer (to another provider)
+
+**Outbound (from Operator):**
+- Document list, metadata, and status
+- Available operator catalog
+- Download links for documents
+- Authentication or affiliation status
+- Error and operation feedback
+
+---
+
+### IdP (Identity Provider)
+The Identity Provider is responsible for user authentication and identity validation.
+
+**Inbound:**
+- Authentication request (login initiation, redirect, token validation)
+
+**Outbound:**
+- Identity assertion / authentication token
+- User verification result
+
+This ensures secure access and single sign-on mechanisms between the Citizen Folder System and national identity services.
+
+---
+
+### Authentication Files Entity
+This entity verifies the authenticity of digital documents uploaded by citizens.
+
+**Inbound:**
+- Document verification request
+
+**Outbound:**
+- Authenticity result confirmation
+
+It guarantees that only validated and trusted documents are stored or shared within the system.
+
+---
+
+### CENTRAL REGISTRY (MINTIC)
+The Central Registry manages the official registration and affiliation of citizens and operators.
+
+**Inbound:**
+- Register citizen in central registry  
+- Validate citizen affiliation (uniqueness check)  
+- Unregister citizen from registry  
+- Request transfer of citizens  
+- Operator information for registration
+
+**Outbound:**
+- Operation result (registered/unregistered status)  
+- Citizen record status (exists / not exists)
+
+This ensures centralized control and synchronization between multiple operators.
+
+---
+
+### EXTERNAL OPERATOR
+An external operator represents another instance of the Citizen Folder System that can exchange citizen data when users transfer between operators.
+
+**Inbound:**
+- Inbound transfer request (initiate)
+- Document manifest (pre-signed URLs)
+- Citizen information
+- Confirm transfer request
+
+**Outbound:**
+- Transfer status / Acknowledgment (ACK)
+- Document manifest (pre-signed URLs)
+- Citizen information
+
+This supports interoperability between different operators managing citizen data.
+
+---
+
+### ADMIN
+The administrative actor supervises and approves data transfers, affiliation updates, and operational changes within the system.
+
+**Inbound:**
+- Transfer requests awaiting approval
+
+**Outbound:**
+- Approve or deny transfer
+- Transfer status updates (associated with affiliations)
+
+---
+
+## 4.3. Summary
+
+In summary, the **Citizen Folder System (Operator)** serves as a trusted intermediary between citizens, government registries, identity providers, and external operators.  
+It orchestrates secure data exchanges that enable:
+- Identity management and authentication  
+- Document verification  
+- Centralized registration and affiliation  
+- Inter-operator data transfers  
+- Administrative oversight and auditability  
+
+This external interaction model ensures data integrity, traceability, and regulatory compliance while maintaining user autonomy and transparency.
+
