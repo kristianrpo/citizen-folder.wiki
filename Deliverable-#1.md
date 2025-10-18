@@ -1,5 +1,5 @@
 # 1. Functional Requirements
-Aligned to the final container diagram with four core services.
+Aligned to the final container diagram with four core services. [clickhere to detail requirements](https://github.com/users/kristianrpo/projects/7/views/1)
 
 ---
 
@@ -83,7 +83,7 @@ FR-O12 | Job Introspection & Monitoring | Expose APIs (e.g., /operator/jobs) and
 
 
 # 2. Non-Functional Requirements
-Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and operational expectations that guide architecture, scalability, performance, and reliability.
+Below is a summary of all **Non-Functional Requirements (NFRs)** — quality and operational expectations that guide architecture, scalability, performance, and reliability. [clickhere to detail requirements](https://github.com/users/kristianrpo/projects/7/views/1)
 
 ID | Title | Summary / Description
 -- | -- | --
