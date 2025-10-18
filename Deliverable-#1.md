@@ -1,3 +1,7 @@
+Kristian Restrepo Osorio
+Miguel Angel Cock Cano
+Daniel Alejandro Garcia Zuluaica
+
 # 1. Functional Requirements
 Aligned to the final container diagram with four core services. [click here to detail requirements](https://github.com/users/kristianrpo/projects/7/views/1)
 
