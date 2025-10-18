@@ -222,6 +222,51 @@ The administrative actor supervises and approves data transfers, affiliation upd
 
 - Transfer status updates (associated with affiliations)
 
-## 5. Containers Diagram (C4) - Draft
+
+## 5. Container Diagram — High-Level Overview
+
 ![ADVANCE ARCHITECTURES - Copy of CONTIANER DIAGRAM (C4 PHASE #2) (9)](https://github.com/user-attachments/assets/7103553d-4c80-4812-9beb-1510c3b93714)
+
+The platform is organized as a small, cohesive set of **four microservices** that share the same reason for change (citizen folder lifecycle) and evolve together. Each service exposes a clear API surface and communicates through a combination of **synchronous REST** (via the API Gateway) and **asynchronous events** (via an Event Bus/Work Queue). The architecture is **fault-tolerant**, horizontally scalable, and observable end-to-end.
+
+### 5.1. Containers (Microservices)
+
+1) **Identity & Authentication**  
+   - **Purpose:** Sign-up, sign-in, logout, token issuance (JWT access/refresh), token rotation, throttling/lockout, JWKS exposure.  
+   - **Integrations:** IdP (OIDC/SAML) for identity assertions; Auth DB and Session/Token Cache.  
+   - **Notes:** Enforces RBAC; emits security/audit events; exposes `/.well-known/jwks.json`.
+
+2) **Affiliation Management**  
+   - **Purpose:** Full citizen↔operator affiliation lifecycle: request, eligibility verification, admin approval/rejection, confirmation/cancel, removal, and operator-to-operator transfers.  
+   - **Integrations:** Operator Connectivity (for eligibility and registry effects), Document Lifecycle (for manifests), Event Bus, Affiliation DB.  
+   - **Notes:** Idempotent commands via `requestId`; emits domain events (e.g., `AffiliationRequested`, `Approved`, `Rejected`, `Removed`).
+
+3) **Operator Connectivity**  
+   - **Purpose:** Gateway for external operator/registry interactions (Central Registry/MINTIC, Authentication Files Entity, external operators).  
+   - **Integrations:** Connectivity DB for lookups/status; Work Queue for long-running or retriable calls; Event Bus for outcomes.  
+   - **Notes:** Handles retries, backoff, and circuit breakers to isolate upstream failures.
+
+4) **Document Lifecycle**  
+   - **Purpose:** Document CRUD within a citizen folder: request upload/download URLs (S3), commit metadata (Dynamo/relational), delete, and authenticity verification.  
+   - **Integrations:** Object Storage (buckets) for binaries; Metadata DB for descriptors and audit; Event Bus for `Document*` events.  
+   - **Notes:** Generates **manifests/snapshots** (pre-signed GETs) for affiliations or date ranges.
+
+> **API Gateway**: Fronts all client traffic (Web UI, internal tools). Performs request routing, authN/Z enforcement, rate limiting, and request shaping (pagination, sorting).
+
+### 5.2. Data Stores
+
+- **Auth DB & Session/Token Cache:** Credentials, user profiles, token/jti revocation lists.
+- **Affiliation DB:** Affiliation state machine, approvals, transfers, audit trails.
+- **Connectivity DB:** External operator catalog, registry statuses, integration metadata.
+- **Metadata DB:** Document descriptors, hashes, authenticity state.
+- **Object Storage (Bucket):** Immutable document binaries via **pre-signed URLs**.
+
+### 5.3. Eventing & Asynchrony
+
+- **Event Bus (e.g., RabbitMQ):**  
+  - Publishes domain events: `AffiliationRequested/Approved/Rejected/Removed`, `DocumentAuthenticating/Authenticated/Unauthenticated`, `CitizenDocumentsDeleted`, etc.  
+  - **At-least-once** delivery with **idempotent** consumers (`eventId`) to avoid duplicate effects.
+- **Work Queue:**  
+  - Offloads long-running, flaky, or external operations (registry calls, document verification).  
+  - Supports retries with exponential backoff and dead-lettering.
 
