@@ -222,18 +222,3 @@ The administrative actor supervises and approves data transfers, affiliation upd
 **Outbound:**
 - Approve or deny transfer
 - Transfer status updates (associated with affiliations)
-
----
-
-## 4.3. Summary
-
-In summary, the **Citizen Folder System (Operator)** serves as a trusted intermediary between citizens, government registries, identity providers, and external operators.  
-It orchestrates secure data exchanges that enable:
-- Identity management and authentication  
-- Document verification  
-- Centralized registration and affiliation  
-- Inter-operator data transfers  
-- Administrative oversight and auditability  
-
-This external interaction model ensures data integrity, traceability, and regulatory compliance while maintaining user autonomy and transparency.
-
