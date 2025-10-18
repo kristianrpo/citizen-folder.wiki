@@ -9,14 +9,13 @@ Aligned to the final container diagram with four core services.
 |----|------------------|----------------------------------|
 | **FR-A01** | Login (Internal) | User authenticates with email/username + password. System validates credentials and issues **access token (JWT or opaque)** and **refresh token**. **AC:** valid → 200 + tokens; invalid → 401; audit login event. |
 | **FR-A02** | Logout (Current Session) | User ends the current session. **AC:** access token revoked/blacklisted; next calls → 401; audit logout. |
-| **FR-A03** | Logout All Sessions | User terminates **all** active sessions across devices. **AC:** all tokens revoked; audit single “logout-all”. |
-| **FR-A04** | Refresh / Rotate Tokens | Exchange refresh token for a new access token; rotate refresh token. **AC:** valid & unused → 200 + new pair; reused/expired → 401; rotation enforced. |
-| **FR-A05** | RBAC Enforcement | APIs enforce roles **Citizen**/**Admin** (and future roles). **AC:** insufficient role → 403; permitted → 200. |
-| **FR-A06** | Sign-Up + Identity Verification | New user registers via internal form. System verifies identity (email verification and/or ID check) and creates baseline profile. **AC:** duplicate → 409; success → profileId + audit. |
-| **FR-A07** | Account Deletion (User-initiated) | User deletes account after strong re-auth. **AC:** invalidate sessions; emit `UserDeleted`; block if legal hold; audit irreversible marker. |
-| **FR-A08** | Key Management & JWKS | Service signs JWTs with managed keys; exposes `/.well-known/jwks.json`; supports key rotation. **AC:** old keys accepted until grace window ends; rotation event logged. |
-| **FR-A09** | Throttling & Lockout | Rate-limit login attempts and temporarily lock accounts on repeated failures. **AC:** N consecutive failures → 423/429; audit throttling events. |
-| **FR-A10** | Token Introspection/Revocation | Validate/kill opaque or JWT tokens via cache/DB. **AC:** revoked token → 401; propagation < T seconds; audit revocation. |
+| **FR-A03** | Refresh / Rotate Tokens | Exchange refresh token for a new access token; rotate refresh token. **AC:** valid & unused → 200 + new pair; reused/expired → 401; rotation enforced. |
+| **FR-A04** | RBAC Enforcement | APIs enforce roles **Citizen**/**Admin** (and future roles). **AC:** insufficient role → 403; permitted → 200. |
+| **FR-A05** | Sign-Up + Identity Verification | New user registers via internal form. System verifies identity (email verification and/or ID check) and creates baseline profile. **AC:** duplicate → 409; success → profileId + audit. |
+| **FR-A06** | Account Deletion (User-initiated) | User deletes account after strong re-auth. **AC:** invalidate sessions; emit `UserDeleted`; block if legal hold; audit irreversible marker. |
+| **FR-A07** | Key Management & JWKS | Service signs JWTs with managed keys; exposes `/.well-known/jwks.json`; supports key rotation. **AC:** old keys accepted until grace window ends; rotation event logged. |
+| **FR-A08** | Throttling & Lockout | Rate-limit login attempts and temporarily lock accounts on repeated failures. **AC:** N consecutive failures → 423/429; audit throttling events. |
+| **FR-A09** | Token Introspection/Revocation | Validate/kill opaque or JWT tokens via cache/DB. **AC:** revoked token → 401; propagation < T seconds; audit revocation. |
 
 ---
 
