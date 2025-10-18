@@ -24,7 +24,7 @@ Aligned to the final container diagram with four core services.
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
 | **FR-F01** | List Eligible Operators | Citizen requests operator list and eligibility info. Service may query **Operator Connectivity** to enrich eligibility. **AC:** paginated; filters by region/type; 200. |
-| **FR-F02** | Create Affiliation (Citizen→Operator) | Citizen requests affiliation with an operator. **AC:** valid → `PENDING_VERIFICATION`; duplicate active pair → 409; emits `AffiliationRequested`. |
+| **FR-F02** | Create Affiliation (Citizen→Operator) | Citizen requests affiliation with an operator. Duplicate active pair → 409 |
 | **FR-F03** | Verify Eligibility | Validate citizen/operator eligibility (via **Operator Connectivity** if needed). **AC:** eligible → proceed; ineligible → 422 with reason; audit decision. |
 | **FR-F04** | Approve/Reject Transfer (Admin) | Admin approves/rejects operator transfer requests. **AC:** approve → `APPROVED` + event; reject → `REJECTED` + reason; idempotent via `requestId`. |
 | **FR-F05** | Confirm/Cancel by Citizen | Citizen confirms or cancels a pending affiliation/transfer. **AC:** confirm → `ACTIVE`; cancel → `CANCELLED`; emits event. |
