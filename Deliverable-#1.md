@@ -130,9 +130,9 @@ Each external actor interacts with the platform through specific data flows — 
 
 ---
 
-## Main External Actors and Interactions
+## 4.2. Main External Actors and Interactions
 
-### CITIZEN
+### 4.2.1. CITIZEN
 Citizens are the primary users of the system. They can register, authenticate, and manage their personal documents within the Citizen Folder platform.
 
 **Inbound (to Operator):**
@@ -150,7 +150,7 @@ Citizens are the primary users of the system. They can register, authenticate, a
 
 ---
 
-### IdP (Identity Provider)
+### 4.2.2. IdP (Identity Provider)
 The Identity Provider is responsible for user authentication and identity validation.
 
 **Inbound:**
@@ -164,7 +164,7 @@ This ensures secure access and single sign-on mechanisms between the Citizen Fol
 
 ---
 
-### Authentication Files Entity
+### 4.2.3. Authentication Files Entity
 This entity verifies the authenticity of digital documents uploaded by citizens.
 
 **Inbound:**
@@ -177,7 +177,7 @@ It guarantees that only validated and trusted documents are stored or shared wit
 
 ---
 
-### CENTRAL REGISTRY (MINTIC)
+### 4.2.4. CENTRAL REGISTRY (MINTIC)
 The Central Registry manages the official registration and affiliation of citizens and operators.
 
 **Inbound:**
@@ -195,7 +195,7 @@ This ensures centralized control and synchronization between multiple operators.
 
 ---
 
-### EXTERNAL OPERATOR
+### 4.2.5. EXTERNAL OPERATOR
 An external operator represents another instance of the Citizen Folder System that can exchange citizen data when users transfer between operators.
 
 **Inbound:**
@@ -213,7 +213,7 @@ This supports interoperability between different operators managing citizen data
 
 ---
 
-### ADMIN
+### 4.2.6. ADMIN
 The administrative actor supervises and approves data transfers, affiliation updates, and operational changes within the system.
 
 **Inbound:**
