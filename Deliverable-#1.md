@@ -56,18 +56,19 @@ Aligned to the final container diagram with four core services.
 
 | ID | User Story Name | Summary / Functional Description |
 |----|------------------|----------------------------------|
-| **FR-D01** | Request Upload URL | User requests **pre-signed PUT** for a new document or version. **AC:** return URL + expiry; enforce size/type policy. |
+| **FR-D01** | Request Upload URL | User requests to **upload a new document or version directly to S3**. **AC:** return upload endpoint + expiry; enforce size/type policy. |
 | **FR-D02** | Commit Upload | After upload, client commits; system persists metadata pointer, **server-side hash**, size, `versionId`. **AC:** incomplete upload → 422; success → `DocumentUploaded` audit/event. |
 | **FR-D03** | Validate Mandatory Metadata | On ingest/commit, validate: `documentType, issuer, issueDate, receivedDate, checksum/hash, size, mimeType`. **AC:** missing/invalid → 400 with field errors. |
 | **FR-D04** | List Documents (Paginated) | List documents in the citizen’s folder. **AC:** page/size; default sort `createdAt`; totals returned. |
 | **FR-D05** | Filter / Search Documents | Filter by type, issuer, date range, `certificationStatus`; keyword on title/notes. **AC:** combined filters supported. |
 | **FR-D06** | Download URL | Generate **pre-signed GET** for a document/version. **AC:** URL + expiry; RBAC & ownership enforced; audit download issued. |
 | **FR-D07** | Delete Document/Version | Delete an entire document or a specific version. **AC:** soft-delete + audit; 404 if missing; block if `certified` and policy forbids → 409. |
-| **FR-D08** | Versioning | New uploads can create new versions; previous versions immutable. **AC:** `versionId` increments; latest pointer updated; history queryable. |
-| **FR-D09** | Authenticate / Verify | Verify integrity/signature of a document (hash/signature). **AC:** valid → `AUTHENTIC`; invalid → `TAMPERED`; record result & timestamp. |
+| **FR-D09** | Authenticate / Verify | Verify integrity/signature of a document (hash/signature). **AC:** valid → `AUTHENTIC`; invalid → `TAMPERED`; record result & timestamp. **Generates an event** on `documents.authenticate.request` and receives confirmation on completion. |
 | **FR-D10** | Manifests & Snapshots | Generate **manifest** (list of pre-signed GETs + metadata) for an affiliation or time range. **AC:** includes hash + expiry; shared via Affiliation Mgmt on request. |
-| **FR-D11** | Events: Produce | Publish `DocumentUploaded`, `DocumentDeleted`, `DocumentVerified` to the event bus. **AC:** at-least-once; idempotent by `eventId`. |
-| **FR-D12** | Storage Policies | Enforce content-type/size policy, retention windows, and encryption at rest. **AC:** violations → 422/413; server-side encryption required. |
+| **FR-D11** | Events: Produce | Publish document-related events: `DocumentAuthenticating`, `DocumentAuthenticated`, `DocumentUnauthenticated`. **AC:** at-least-once; idempotent by `eventId`; document states: `UNAUTHENTICATED`, `AUTHENTICATING`, `AUTHENTICATED`. |
+| **FR-D13** | Detail Document | Retrieve full metadata, audit history, and status (including authentication state) of a specific document. **AC:** 404 if not found; includes version and event logs. |
+| **FR-D14** | Delete All Citizen Documents | Delete all documents from a citizen when transferred. **AC:** all documents soft-deleted; audit + event `CitizenDocumentsDeleted`. |
+
 
 ---
 
