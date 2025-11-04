@@ -374,7 +374,7 @@
 |---|---|
 | **Nombre** | Ver detalle de documento |
 | **Identificador** | UC-06 |
-| **Actores** | **Principal:** Ciudadano (Usuario) <br> **Secundario (en acción opcional):** Autenticación Entity (servicio externo para verificación) |
+| **Actores** | **Principal:** Ciudadano (Usuario)  |
 | **Propósito / Objetivo** | Permitir al ciudadano visualizar el **detalle** de un documento propio: metadatos completos y **vista previa** mediante **URL prefirmada temporal**; además, ofrecer acciones como **Eliminar** y **Autenticar documento**. |
 | **Disparador** | El ciudadano selecciona un documento desde **“Visualizar documentos (lista)”** o accede al detalle mediante un enlace del sistema. |
 
@@ -435,3 +435,80 @@
 - **Entrada:** identificador del documento seleccionado.  
 - **Procesamiento:** validación de propiedad, consulta de metadatos, generación de URL prefirmada, render del visor.  
 - **Salida:** pantalla de detalle con metadatos y vista previa; acciones disponibles (**Eliminar**, **Autenticar**).
+
+
+
+# 1. Especificación de Casos de Uso
+
+## 1.7. UC-07 — Autenticar Documento
+
+### 1.7.2. Especificación del Caso de Uso
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Nombre** | Autenticar Documento |
+| **Identificador** | UC-07 |
+| **Actores** | **Principal:** Ciudadano (Usuario) <br> **Secundario:** Autenticación Entity (servicio externo) |
+| **Propósito / Objetivo** | Permitir al ciudadano **autenticar** un documento, enviándolo a **Autenticación Entity** para su validación. El sistema gestiona los estados del documento: *No autenticado → En autenticación → Autenticado*. |
+| **Disparador** | El ciudadano, desde el detalle del documento (UC-06), hace clic en el botón **“Autenticar”**. |
+
+---
+
+### 1.7.3. Precondiciones
+1. El ciudadano **está autenticado** (UC-02).  
+2. El ciudadano se encuentra en el **detalle del documento (UC-06)**.  
+3. El documento está en estado **No autenticado**.  
+
+### 1.7.4. Postcondiciones
+- **Éxito:**  
+  - El documento cambia su estado a **Autenticado**.  
+  - Se actualiza el registro con **hash** verificado y **fecha de autenticación**.  
+- **Fracaso:**  
+  - El documento permanece en su estado previo y se informa el motivo del fallo (error de red, validación o respuesta del Entity).  
+
+---
+
+### 1.7.5. Flujo Principal (Éxito)
+1) El ciudadano pulsa el botón **“Autenticar”** en el detalle del documento.  
+2) El sistema **verifica** que el documento no esté ya autenticado.  
+3) El sistema cambia su estado temporal a **“Autenticando”** y **envía solicitud** a **Autenticación Entity** con los datos requeridos.
+4) **Autenticación Entity** procesa la solicitud y responde con **éxito o fallo**.  
+5) Si la autenticación es exitosa, el sistema cambia el estado del documento a **“Autenticado”** y actualiza su metadata.  
+6) El sistema **refresca la vista** del detalle del documento mostrando:  
+   - Estado: *Autenticado* (color verde)  
+   - Botón **“Autenticar”** deshabilitado  
+
+---
+
+### 1.7.6. Flujos Alternos / Excepciones
+- **A1 — Documento ya autenticado:**  
+  El sistema no permite volver a autenticar; muestra mensaje “Documento ya autenticado”.  
+- **A2 — Fallo en el envío al Entity:**  
+  Error de red o servicio caído → se reintenta el envío al mismo por un tiempo determinado.  
+- **A3 — Respuesta negativa del Entity:**  
+  Autenticación rechazada → estado “No autenticado”, se registra evento con motivo.  
+- **A4 — Timeout:**  
+  Si no se recibe respuesta dentro del tiempo límite, se marca como no exitoso. 
+- **A5 — Usuario no autenticado:**  
+  Si la sesión expira, redirigir a **UC-02** antes de reintentar.  
+
+---
+
+### 1.7.7. Reglas de Negocio
+- **RN-01:** Un documento autenticado **no puede volver a autenticarse**.  
+- **RN-02:** El estado *En autenticación* debe reflejarse visualmente y bloquear acciones simultáneas.  
+
+---
+
+### 1.7.8. Requisitos No Funcionales (RNF)
+- **Disponibilidad:** Mecanismo de reintento ante fallos temporales del servicio de autenticación.  
+- **Rendimiento:** El tiempo total del proceso debe ser < 10 s promedio.  
+- **Usabilidad:** Feedback visual claro de estados; botón deshabilitado tras autenticación exitosa.  
+
+---
+
+### 1.7.9. Datos / Campos
+- **Entrada:** Identificador del documento, hash, metadatos.  
+- **Procesamiento:** Validación de estado, envío a Autenticación Entity, manejo de respuesta.  
+- **Salida:** Documento actualizado (estado y metadata) y actualización visual del detalle.  
+
