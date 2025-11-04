@@ -4,7 +4,7 @@
 
 ### 1.1.1. Diagrama de Caso de Uso
 
-<img width="910" height="113" alt="image" src="https://github.com/user-attachments/assets/6efd09e0-d35e-4808-ad51-9e128294b2ec" />
+<img width="935" height="111" alt="image" src="https://github.com/user-attachments/assets/a0aff9b2-a07a-44f9-9b40-c30b2a414d13" />
 
 ---
 
@@ -82,8 +82,7 @@
 
 ### 1.2.1. Diagrama de Caso de Uso
 
-<img width="455" height="111" alt="image" src="https://github.com/user-attachments/assets/7285c4f0-923d-4672-85b5-977a8ac50ebb" />
-
+<img width="761" height="115" alt="image" src="https://github.com/user-attachments/assets/26dcad83-91be-4a8f-a194-df32534594ba" />
 
 ---
 
@@ -153,3 +152,85 @@
 - **Entrada:** correo electrónico, contraseña.  
 - **Procesamiento:** validación de usuario, verificación de contraseña (hash), emisión de JWT (claims mínimos).  
 - **Salida:** confirmación de inicio de sesión, **JWT** (y refresh token), **redirección a página principal*.
+
+
+
+## 1.3. UC-03 — Cargar documentos
+
+### 1.3.1. Diagrama de Caso de Uso
+
+<img width="784" height="115" alt="image" src="https://github.com/user-attachments/assets/35ed06e3-28cc-4598-88b5-7a6a01e1a89a" />
+
+---
+
+### 1.3.2. Especificación del Caso de Uso
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Nombre** | Cargar documentos |
+| **Identificador** | UC-03 |
+| **Actores** | **Principal:** Ciudadano (Usuario) |
+| **Propósito / Objetivo** | Permitir al ciudadano subir un documento a su Carpeta, almacenando el binario y metadatos (incluido hash de integridad), con validación de tamaño y tipo. |
+| **Disparador** | El ciudadano, desde el panel de documentos, selecciona **“Subir documento”**. |
+
+---
+
+### 1.3.3. Precondiciones
+1. El ciudadano **está autenticado** (UC-02).  
+2. La plataforma y el almacenamiento de documentos están disponibles.
+
+### 1.3.4. Postcondiciones
+- **Éxito:**
+  - El documento queda almacenado (binario) y se registran **metadatos**: título/nombre, tamaño, tipo MIME, **hash** (p. ej., SHA-256), fecha/hora, estado.
+  - El documento aparece en la **lista de documentos** del ciudadano.
+- **Fracaso:**
+  - No se almacena el documento; se informa la causa (tipo/tamaño no permitido, error de red/servidor) y se registra auditoría.
+
+---
+
+### 1.3.5. Flujo Principal (Éxito)
+1) El ciudadano abre el **panel de documentos** y pulsa **“Subir documento”**.  
+2) El sistema muestra el **selector** para elegir archivo.  
+3) El ciudadano selecciona un archivo válido (p. ej., `application/pdf`) y confirma.  
+4) El sistema **valida tipo y tamaño** (≤ **límite de MB** configurado).  
+5) El sistema procesa la **carga preliminar** del archivo.  
+6) El sistema calcula el **hash** del documento y prepara **metadatos**.  
+7) El ciudadano **confirma la subida** definitiva.  
+8) El sistema **almacena** el binario y persiste los **metadatos** (incluido hash).  
+9) El sistema muestra **“Documento cargado exitosamente”** y actualiza la **lista** con el nuevo documento.
+
+---
+
+### 1.3.6. Flujos Alternos / Excepciones
+- **A1 — Tipo de archivo no permitido:**  
+  En el paso 4, si el tipo no está en la lista (p. ej., solo `application/pdf`), **rechazar** y mostrar política de formatos.
+
+- **A2 — Tamaño excede el máximo:**  
+  En el paso 4, si el tamaño supera el **límite de MB**, **rechazar** y mostrar el máximo permitido.
+
+- **A3 — Usuario cancela carga preliminar:**  
+  En el paso 5, si el usuario cancela, **descartar** y volver a la lista sin cambios permanentes.
+
+---
+
+### 1.3.7. Reglas de Negocio
+- **RN-01:** **Tipos permitidos**: al menos `application/pdf` (ampliable por política).  
+- **RN-02:** **Tamaño máximo** de archivo en **MB** (configurable).  
+- **RN-03:** Cálculo y almacenamiento de **hash** (p. ej., **SHA-256**) para integridad.  
+- **RN-04:** El documento queda asociado **únicamente** al ciudadano autenticado.
+
+---
+
+### 1.3.8. Requisitos No Funcionales (RNF)
+- **Seguridad:** Carga bajo **TLS**; control de acceso por usuario; hash seguro; sanitización del nombre de archivo.  
+- **Rendimiento:** Validación/confirmación con latencia aceptable; manejo de archivos grandes con feedback de progreso.  
+- **Disponibilidad:** Reintentos y mensajes claros ante fallas transitorias.  
+- **Usabilidad:** Estados de **pre-carga**, **confirmar** y **eliminar** visibles y accesibles.
+
+---
+
+### 1.3.9. Datos / Campos
+- **Entrada:** archivo (binario).  
+- **Metadatos:** nombre de archivo, tamaño, **tipo MIME**, **hash (SHA-256)**, fecha/hora, estado (preliminar, cargado).  
+- **Salida:** confirmación de carga, documento en la **lista** del ciudadano.
+
