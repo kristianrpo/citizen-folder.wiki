@@ -1,8 +1,11 @@
-# 1. Especificación de Casos de Uso
+# 1. Casos de Uso
 
-## 1.1. UC-01 — Registro de ciudadano en Carpeta Ciudadana
+## 1.1. Diagrama UML
+## 1.2. Especificación de Casos de Uso
 
-### 1.1.2. Especificación del Caso de Uso
+### 1.2.1. UC-01 — Registro de ciudadano en Carpeta Ciudadana
+
+#### 1.2.1.1. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
 |------------|----------------|
@@ -14,11 +17,11 @@
 
 ---
 
-### 1.1.3. Precondiciones
+#### 1.2.1.2. Precondiciones
 1. El ciudadano **no debe estar registrado** en ningún operador (validación con Central Registry).  
 2. El portal del Operador está disponible junto con los servicios de autenticación.
 
-### 1.1.4. Postcondiciones
+#### 1.2.1.3. Postcondiciones
 - **Éxito:**
   - Cuenta creada en el Operador.  
   - Identificación del ciudadano registrada en el Central Registry (evita duplicados).  
@@ -28,7 +31,7 @@
 
 ---
 
-### 1.1.5. Flujo Principal (Éxito)
+#### 1.2.1.4. Flujo Principal (Éxito)
 1. El ciudadano ingresa a la **landing** del Operador.  
 2. Hace clic en **“Registrarme”** (CTA/navbar).  
 3. El sistema muestra el **formulario** (datos obligatorios).  
@@ -40,7 +43,7 @@
 
 ---
 
-### 1.1.6. Flujos Alternos / Excepciones
+#### 1.2.1.5. Flujos Alternos / Excepciones
 - **A1 — Usuario ya registrado en otro operador:**  
   Central Registry indica que la identificación ya existe → Denegar creación local y mostrar mensaje.
 
@@ -52,29 +55,29 @@
 
 ---
 
-### 1.1.7. Reglas de Negocio
+#### 1.2.1.6. Reglas de Negocio
 - **RN-01:** Unicidad nacional por identificación administrada por el Central Registry.  
 - **RN-02:** Contraseña ≥ 8 caracteres (puede incluir requisitos de complejidad).  
 - **RN-03:** Aceptación obligatoria de Términos y Política de Datos.
 
 ---
 
-### 1.1.8. Requisitos No Funcionales (RNF)
+#### 1.2.1.7. Requisitos No Funcionales (RNF)
 - **Seguridad:** Contraseñas con hashing seguro.  
 - **Disponibilidad:** Manejo de degradación si Central Registry está caído.  
 - **Usabilidad:** Validaciones en línea y mensajes claros para errores típicos.  
 
 ---
 
-### 1.1.9. Datos / Campos
+#### 1.2.1.8. Datos / Campos
 - **Entrada:** tipo/número de identificación, nombres, correo electrónico, contraseña, aceptación de términos.  
 - **Integraciones:**  
   - *Central Registry:* consulta de unicidad y marcación de registro.  
 - **Salida:** confirmación de alta y redirección a **Login**.
 
-## 1.2. UC-02 — Autenticación de usuario en la plataforma
+### 1.2.2. UC-02 — Autenticación de usuario en la plataforma
 
-### 1.2.2. Especificación del Caso de Uso
+#### 1.2.2.1. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -86,11 +89,11 @@
 
 ---
 
-### 1.2.3. Precondiciones
+#### 1.2.2.2. Precondiciones
 1. El ciudadano **ya está registrado** y su cuenta se encuentra **activa**.  
 2. La plataforma y el servicio de autenticación está disponible.
 
-### 1.2.4. Postcondiciones
+#### 1.2.2.3. Postcondiciones
 - **Éxito:**
   - El sistema **valida credenciales** y emite **JWT** (y refresh token).  
   - Se crea **sesión** de usuario y se habilita el acceso al perfil/funcionalidades.
@@ -99,7 +102,7 @@
 
 ---
 
-### 1.2.5. Flujo Principal (Éxito)
+#### 1.2.2.4. Flujo Principal (Éxito)
 1) El ciudadano navega al **portal** y selecciona **“Iniciar sesión”**.  
 2) El sistema presenta el **formulario** de login.  
 3) El ciudadano **ingresa correo y contraseña** y confirma.  
@@ -110,7 +113,7 @@
 
 ---
 
-### 1.2.6. Flujos Alternos / Excepciones
+#### 1.2.2.5. Flujos Alternos / Excepciones
 - **A1 — Credenciales inválidas:**  
   Tras verificar, el sistema rechaza el login y muestra **“usuario y/o contraseña incorrectos”**. **Incrementa contador** de intentos fallidos.
 
@@ -122,7 +125,7 @@
 
 ---
 
-### 1.2.7. Reglas de Negocio
+#### 1.2.2.6. Reglas de Negocio
 - **RN-01:** Las contraseñas se almacenan con **hashing seguro**.  
 - **RN-02:** **Bloqueo temporal** tras *N* intentos fallidos (configurable).  
 - **RN-03:** **JWT** con **expiración** definida y **rol** asociado.  
@@ -130,13 +133,13 @@
 
 ---
 
-### 1.2.8. Requisitos No Funcionales (RNF)
+#### 1.2.2.7. Requisitos No Funcionales (RNF)
 - **Disponibilidad:** Manejo de degradación ante caídas del servicio de autenticación.  
 - **Usabilidad:** Mensajes claros; opción “Olvidé mi contraseña”.
 
 ---
 
-### 1.2.9. Datos / Campos
+#### 1.2.2.8. Datos / Campos
 - **Entrada:** correo electrónico, contraseña.  
 - **Procesamiento:** validación de usuario, verificación de contraseña (hash), emisión de JWT (claims mínimos).  
 - **Salida:** confirmación de inicio de sesión, **JWT** (y refresh token), **redirección a página principal*.
