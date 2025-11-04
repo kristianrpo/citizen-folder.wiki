@@ -234,3 +234,87 @@
 - **Metadatos:** nombre de archivo, tamaño, **tipo MIME**, **hash (SHA-256)**, fecha/hora, estado (preliminar, cargado).  
 - **Salida:** confirmación de carga, documento en la **lista** del ciudadano.
 
+
+## 1.4. UC-04 — Eliminar documentos
+
+### 1.4.1. Diagrama de Caso de Uso
+
+
+<img width="806" height="115" alt="image" src="https://github.com/user-attachments/assets/d3e11ada-e7b9-40da-94b9-aea461227c23" />
+
+
+---
+
+### 1.4.2. Especificación del Caso de Uso
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Nombre** | Eliminar documentos |
+| **Identificador** | UC-04 |
+| **Actores** | **Principal:** Ciudadano (Usuario) |
+| **Propósito / Objetivo** | Permitir al ciudadano eliminar uno o varios documentos de su Carpeta y reflejar la eliminación en la lista de documentos. |
+| **Disparador** | El ciudadano, desde el panel/lista de documentos, elige **Eliminar** sobre un documento o selecciona **Varios** y usa **“Eliminar seleccionados”**. |
+
+---
+
+### 1.4.3. Precondiciones
+1. El ciudadano **está autenticado** (UC-02).  
+2. Existen **documentos** en la carpeta del ciudadano.
+
+### 1.4.4. Postcondiciones
+- **Éxito:**
+  - El/los documento(s) seleccionado(s) quedan **eliminados** (binario y metadatos) y **ya no aparecen** en la lista.
+- **Fracaso:**
+  - No se elimina nada; se informa el motivo (cancelación del usuario, error de servidor, documento inexistente) y se registra auditoría.
+
+---
+
+### 1.4.5. Flujo Principal (Éxito)
+**A) Eliminación individual**  
+1) El ciudadano pulsa **Eliminar** en un documento de la lista.  
+2) El sistema muestra un **diálogo de confirmación** (nombre del documento).  
+3) El ciudadano **confirma** la eliminación.  
+4) El sistema **elimina** el binario y sus **metadatos** asociados.  
+5) El sistema **actualiza** la lista y muestra **“Documento eliminado”**.
+
+**B) Eliminación múltiple**  
+1) El ciudadano pulsa eliminar todos los documentos.  
+2) El sistema muestra un **diálogo de confirmación** (cantidad a eliminar).  
+3) El ciudadano **confirma**.  
+4) El sistema elimina **todos** los documentos seleccionados (binario + metadatos).  
+5) El sistema **actualiza** la lista y muestra **“Documentos eliminados”**.
+
+---
+
+### 1.4.6. Flujos Alternos / Excepciones
+- **A1 — Cancelación por el usuario:**  
+  En los pasos de confirmación, si el usuario **cancela**, no se elimina nada y se mantiene la lista.
+- **A2 — Documento inexistente o ya eliminado:**  
+  Si al procesar no se encuentra el documento, **omitir** ese item, registrar incidencia y continuar (en múltiple) o informar (en individual).
+- **A3 — Error de servidor/almacenamiento:**  
+  Si falla la eliminación (binario o metadatos), **detener** la operación correspondiente, informar al usuario y registrar evento (permitir reintento).
+- **A4 — Falta de permisos (propiedad):**  
+  Si el documento no pertenece al ciudadano, **denegar** y registrar auditoría.
+
+---
+
+### 1.4.7. Reglas de Negocio
+- **RN-01:** Solo se pueden eliminar **documentos del ciudadano autenticado**.  
+- **RN-02:** La eliminación aplica a **binario** y **metadatos** (título, tipo, hash, etc.).  
+- **RN-03:** Confirmación explícita antes de eliminar (individual o múltiple).  
+- **RN-04 (opcional):** Política de **soft delete** vs **hard delete** (si aplica normativa, conservar en papelera X días).
+
+---
+
+### 1.4.8. Requisitos No Funcionales (RNF)
+- **Seguridad:** Verificación de **propiedad** y control de acceso; operaciones bajo **TLS**; auditoría de eliminación.  
+- **Rendimiento:** Eliminación múltiple con procesamiento eficiente y feedback de progreso (si aplica).  
+- **Disponibilidad:** Manejo robusto de errores y mensajes claros; operación idempotente donde sea posible.  
+- **Usabilidad:** Diálogo de confirmación claro; estados de cargando/éxito/error visibles.
+
+---
+
+### 1.4.9. Datos / Campos
+- **Entrada:** identificadores de documento(s) a eliminar (uno o varios).  
+- **Procesamiento:** validación de propiedad, eliminación de **binario** y **metadatos**, auditoría.  
+- **Salida:** mensaje de confirmación y **lista de documentos actualizada**.
