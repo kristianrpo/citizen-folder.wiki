@@ -2,12 +2,6 @@
 
 ## 1.1. UC-01 — Registro de ciudadano en Carpeta Ciudadana
 
-### 1.1.1. Diagrama de Caso de Uso
-
-<img width="935" height="111" alt="image" src="https://github.com/user-attachments/assets/a0aff9b2-a07a-44f9-9b40-c30b2a414d13" />
-
----
-
 ### 1.1.2. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
@@ -80,12 +74,6 @@
 
 ## 1.2. UC-02 — Autenticación de usuario en la plataforma
 
-### 1.2.1. Diagrama de Caso de Uso
-
-<img width="761" height="115" alt="image" src="https://github.com/user-attachments/assets/26dcad83-91be-4a8f-a194-df32534594ba" />
-
----
-
 ### 1.2.2. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
@@ -156,12 +144,6 @@
 
 
 ## 1.3. UC-03 — Cargar documentos
-
-### 1.3.1. Diagrama de Caso de Uso
-
-<img width="784" height="115" alt="image" src="https://github.com/user-attachments/assets/35ed06e3-28cc-4598-88b5-7a6a01e1a89a" />
-
----
 
 ### 1.3.2. Especificación del Caso de Uso
 
@@ -237,14 +219,6 @@
 
 ## 1.4. UC-04 — Eliminar documentos
 
-### 1.4.1. Diagrama de Caso de Uso
-
-
-<img width="806" height="115" alt="image" src="https://github.com/user-attachments/assets/d3e11ada-e7b9-40da-94b9-aea461227c23" />
-
-
----
-
 ### 1.4.2. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
@@ -318,3 +292,75 @@
 - **Entrada:** identificadores de documento(s) a eliminar (uno o varios).  
 - **Procesamiento:** validación de propiedad, eliminación de **binario** y **metadatos**, auditoría.  
 - **Salida:** mensaje de confirmación y **lista de documentos actualizada**.
+
+## 1.5. UC-05 — Visualizar documentos
+
+### 1.5.2. Especificación del Caso de Uso
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Nombre** | Visualizar documentos |
+| **Identificador** | UC-05 |
+| **Actores** | **Principal:** Ciudadano (Usuario) |
+| **Propósito / Objetivo** | Permitir al ciudadano ver la **lista de documentos** que ha cargado, con su **metadata** (nombre, tamaño, tipo, estado de autenticación) y acciones disponibles (eliminar, detallar). |
+| **Disparador** | El ciudadano, desde el panel de documentos, navega a **“Mis documentos”** o ingresa al módulo de documentos tras autenticarse. |
+
+---
+
+### 1.5.3. Precondiciones
+1. El ciudadano **está autenticado** (UC-02).  
+2. Existen **documentos** previamente cargados **o** el sistema debe manejar el caso de lista vacía de forma amigable.
+
+### 1.5.4. Postcondiciones
+- **Éxito:**  
+  - Se muestra la **lista** de documentos del ciudadano con su **metadata** y acciones disponibles.  
+- **Fracaso:**  
+  - No se muestra la lista; se informa el motivo (error de servidor/consulta) y se registra auditoría.
+
+---
+
+### 1.5.5. Flujo Principal (Éxito)
+1) El ciudadano accede al **panel de documentos**.  
+2) El sistema **consulta** los documentos del ciudadano y sus **metadatos**.  
+3) El sistema muestra la **lista/tablas** con:  
+   - **Nombre** del documento  
+   - **Tamaño (MB/KB)**  
+   - **Tipo MIME** (p. ej., `application/pdf`)  
+   - **Estado**: *Autenticado* / *No autenticado*  
+   - **Acciones**: **Eliminar**, **Ver detalle**  
+4) El ciudadano visualiza la lista y puede **interactuar** con las acciones disponibles (sin ejecutarlas aún).
+
+---
+
+### 1.5.6. Flujos Alternos / Excepciones
+- **A1 — Lista vacía:**  
+  No hay documentos → mostrar **mensaje informativo** y **CTA “Subir documento”**.
+- **A2 — Paginación:**  
+  El ciudadano usa paginación; el sistema actualiza la lista.
+- **A3 — Error al consultar documentos:**  
+  Falla en la API/BD → mostrar mensaje de error, registro de evento y opción de **reintentar**.
+- **A4 — Inconsistencias de propiedad:**  
+  Si se detecta un documento que **no pertenece** al ciudadano, no mostrarlo y registrar auditoría.
+
+---
+
+### 1.5.7. Reglas de Negocio
+- **RN-01:** Mostrar **solo** documentos del ciudadano autenticado.  
+- **RN-02:** Los **estados** de documento (p. ej., *Autenticado* / *No autenticado*) se obtienen desde los metadatos del sistema.  
+- **RN-03:** Se debe manejar paginación cuando existan más de *N* registros.  
+- **RN-04:** Las acciones **Eliminar** y **Ver detalle** deben estar disponibles solo para documentos propios.
+
+---
+
+### 1.5.8. Requisitos No Funcionales (RNF)
+- **Seguridad:** Verificación de propiedad de documentos; sesión activa.  
+- **Rendimiento:** La consulta de documentos debe tener latencia < 2s en condiciones normales.  
+- **Usabilidad:** Interfaz clara con tabla o tarjetas; mensajes amigables para lista vacía o errores.
+
+---
+
+### 1.5.9. Datos / Campos
+- **Entrada:** Ninguna explícita (solo sesión activa del usuario).  
+- **Procesamiento:** Consulta de documentos del ciudadano y carga de metadatos asociados.  
+- **Salida:** Lista con metadatos de cada documento: nombre, tipo, tamaño, estado, fecha y acciones disponibles.
+
