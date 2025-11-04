@@ -146,9 +146,9 @@
 
 
 
-## 1.3. UC-03 — Cargar documentos
+### 1.2.3. UC-03 — Cargar documentos
 
-### 1.3.2. Especificación del Caso de Uso
+#### 1.2.3.1. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -160,11 +160,11 @@
 
 ---
 
-### 1.3.3. Precondiciones
+#### 1.2.3.2. Precondiciones
 1. El ciudadano **está autenticado** (UC-02).  
 2. La plataforma y el almacenamiento de documentos están disponibles.
 
-### 1.3.4. Postcondiciones
+#### 1.2.3.3. Postcondiciones
 - **Éxito:**
   - El documento queda almacenado (binario) y se registran **metadatos**: título/nombre, tamaño, tipo MIME, **hash** (p. ej., SHA-256), fecha/hora, estado.
   - El documento aparece en la **lista de documentos** del ciudadano.
@@ -173,7 +173,7 @@
 
 ---
 
-### 1.3.5. Flujo Principal (Éxito)
+#### 1.2.3.4. Flujo Principal (Éxito)
 1) El ciudadano abre el **panel de documentos** y pulsa **“Subir documento”**.  
 2) El sistema muestra el **selector** para elegir archivo.  
 3) El ciudadano selecciona un archivo válido (p. ej., `application/pdf`) y confirma.  
@@ -186,7 +186,7 @@
 
 ---
 
-### 1.3.6. Flujos Alternos / Excepciones
+#### 1.2.3.5. Flujos Alternos / Excepciones
 - **A1 — Tipo de archivo no permitido:**  
   En el paso 4, si el tipo no está en la lista (p. ej., solo `application/pdf`), **rechazar** y mostrar política de formatos.
 
@@ -198,7 +198,7 @@
 
 ---
 
-### 1.3.7. Reglas de Negocio
+#### 1.2.3.6. Reglas de Negocio
 - **RN-01:** **Tipos permitidos**: al menos `application/pdf` (ampliable por política).  
 - **RN-02:** **Tamaño máximo** de archivo en **MB** (configurable).  
 - **RN-03:** Cálculo y almacenamiento de **hash** (p. ej., **SHA-256**) para integridad.  
@@ -206,7 +206,7 @@
 
 ---
 
-### 1.3.8. Requisitos No Funcionales (RNF)
+#### 1.2.3.7. Requisitos No Funcionales (RNF)
 - **Seguridad:** Carga bajo **TLS**; control de acceso por usuario; hash seguro; sanitización del nombre de archivo.  
 - **Rendimiento:** Validación/confirmación con latencia aceptable; manejo de archivos grandes con feedback de progreso.  
 - **Disponibilidad:** Reintentos y mensajes claros ante fallas transitorias.  
@@ -214,15 +214,15 @@
 
 ---
 
-### 1.3.9. Datos / Campos
+#### 1.2.3.8. Datos / Campos
 - **Entrada:** archivo (binario).  
 - **Metadatos:** nombre de archivo, tamaño, **tipo MIME**, **hash (SHA-256)**, fecha/hora, estado (preliminar, cargado).  
 - **Salida:** confirmación de carga, documento en la **lista** del ciudadano.
 
 
-## 1.4. UC-04 — Eliminar documentos
+### 1.2.4. UC-04 — Eliminar documentos
 
-### 1.4.2. Especificación del Caso de Uso
+#### 1.2.4.1. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -234,11 +234,11 @@
 
 ---
 
-### 1.4.3. Precondiciones
+#### 1.2.4.2. Precondiciones
 1. El ciudadano **está autenticado** (UC-02).  
 2. Existen **documentos** en la carpeta del ciudadano.
 
-### 1.4.4. Postcondiciones
+#### 1.2.4.3. Postcondiciones
 - **Éxito:**
   - El/los documento(s) seleccionado(s) quedan **eliminados** (binario y metadatos) y **ya no aparecen** en la lista.
 - **Fracaso:**
@@ -246,7 +246,7 @@
 
 ---
 
-### 1.4.5. Flujo Principal (Éxito)
+#### 1.2.4.4. Flujo Principal (Éxito)
 **A) Eliminación individual**  
 1) El ciudadano pulsa **Eliminar** en un documento de la lista.  
 2) El sistema muestra un **diálogo de confirmación** (nombre del documento).  
@@ -263,7 +263,7 @@
 
 ---
 
-### 1.4.6. Flujos Alternos / Excepciones
+#### 1.2.4.5. Flujos Alternos / Excepciones
 - **A1 — Cancelación por el usuario:**  
   En los pasos de confirmación, si el usuario **cancela**, no se elimina nada y se mantiene la lista.
 - **A2 — Documento inexistente o ya eliminado:**  
@@ -275,7 +275,7 @@
 
 ---
 
-### 1.4.7. Reglas de Negocio
+#### 1.2.4.6. Reglas de Negocio
 - **RN-01:** Solo se pueden eliminar **documentos del ciudadano autenticado**.  
 - **RN-02:** La eliminación aplica a **binario** y **metadatos** (título, tipo, hash, etc.).  
 - **RN-03:** Confirmación explícita antes de eliminar (individual o múltiple).  
@@ -283,7 +283,7 @@
 
 ---
 
-### 1.4.8. Requisitos No Funcionales (RNF)
+#### 1.2.4.7. Requisitos No Funcionales (RNF)
 - **Seguridad:** Verificación de **propiedad** y control de acceso; operaciones bajo **TLS**; auditoría de eliminación.  
 - **Rendimiento:** Eliminación múltiple con procesamiento eficiente y feedback de progreso (si aplica).  
 - **Disponibilidad:** Manejo robusto de errores y mensajes claros; operación idempotente donde sea posible.  
@@ -291,14 +291,14 @@
 
 ---
 
-### 1.4.9. Datos / Campos
+#### 1.2.4.8. Datos / Campos
 - **Entrada:** identificadores de documento(s) a eliminar (uno o varios).  
 - **Procesamiento:** validación de propiedad, eliminación de **binario** y **metadatos**, auditoría.  
 - **Salida:** mensaje de confirmación y **lista de documentos actualizada**.
 
-## 1.5. UC-05 — Visualizar documentos
+### 1.2.5. UC-05 — Visualizar documentos
 
-### 1.5.2. Especificación del Caso de Uso
+#### 1.2.5.1. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -310,11 +310,11 @@
 
 ---
 
-### 1.5.3. Precondiciones
+#### 1.2.5.2. Precondiciones
 1. El ciudadano **está autenticado** (UC-02).  
 2. Existen **documentos** previamente cargados **o** el sistema debe manejar el caso de lista vacía de forma amigable.
 
-### 1.5.4. Postcondiciones
+#### 1.2.5.3. Postcondiciones
 - **Éxito:**  
   - Se muestra la **lista** de documentos del ciudadano con su **metadata** y acciones disponibles.  
 - **Fracaso:**  
@@ -322,7 +322,7 @@
 
 ---
 
-### 1.5.5. Flujo Principal (Éxito)
+#### 1.2.5.4. Flujo Principal (Éxito)
 1) El ciudadano accede al **panel de documentos**.  
 2) El sistema **consulta** los documentos del ciudadano y sus **metadatos**.  
 3) El sistema muestra la **lista/tablas** con:  
@@ -335,7 +335,7 @@
 
 ---
 
-### 1.5.6. Flujos Alternos / Excepciones
+#### 1.2.5.5. Flujos Alternos / Excepciones
 - **A1 — Lista vacía:**  
   No hay documentos → mostrar **mensaje informativo** y **CTA “Subir documento”**.
 - **A2 — Paginación:**  
@@ -347,7 +347,7 @@
 
 ---
 
-### 1.5.7. Reglas de Negocio
+#### 1.2.5.6. Reglas de Negocio
 - **RN-01:** Mostrar **solo** documentos del ciudadano autenticado.  
 - **RN-02:** Los **estados** de documento (p. ej., *Autenticado* / *No autenticado*) se obtienen desde los metadatos del sistema.  
 - **RN-03:** Se debe manejar paginación cuando existan más de *N* registros.  
@@ -355,23 +355,23 @@
 
 ---
 
-### 1.5.8. Requisitos No Funcionales (RNF)
+#### 1.2.5.7. Requisitos No Funcionales (RNF)
 - **Seguridad:** Verificación de propiedad de documentos; sesión activa.  
 - **Rendimiento:** La consulta de documentos debe tener latencia < 2s en condiciones normales.  
 - **Usabilidad:** Interfaz clara con tabla o tarjetas; mensajes amigables para lista vacía o errores.
 
 ---
 
-### 1.5.9. Datos / Campos
+#### 1.2.5.8. Datos / Campos
 - **Entrada:** Ninguna explícita (solo sesión activa del usuario).  
 - **Procesamiento:** Consulta de documentos del ciudadano y carga de metadatos asociados.  
 - **Salida:** Lista con metadatos de cada documento: nombre, tipo, tamaño, estado, fecha y acciones disponibles.
 
 
 
-## 1.6. UC-06 — Ver detalle de documento
+### 1.2.6. UC-06 — Ver detalle de documento
 
-### 1.6.2. Especificación del Caso de Uso
+#### 1.2.6.1. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -383,12 +383,12 @@
 
 ---
 
-### 1.6.3. Precondiciones
+#### 1.2.6.2. Precondiciones
 1. El ciudadano **está autenticado** (UC-02).  
 2. El **documento existe** y **pertenece** al ciudadano.  
 3. El documento es de un **tipo soportado** para vista previa.
 
-### 1.6.4. Postcondiciones
+#### 1.2.6.3. Postcondiciones
 - **Éxito:**  
   - Se muestran los **metadatos** y la **vista previa** (mediante URL prefirmada con expiración limitada).  
 - **Fracaso:**  
@@ -396,7 +396,7 @@
 
 ---
 
-### 1.6.5. Flujo Principal (Éxito)
+#### 1.2.6.4. Flujo Principal (Éxito)
 1) El ciudadano selecciona un **documento** desde la lista.  
 2) El sistema **valida propiedad y permisos** sobre el documento.  
 3) El sistema **recupera metadatos** (nombre, tipo MIME, tamaño, hash, estado de autenticación, fecha).  
@@ -406,7 +406,7 @@
 
 ---
 
-### 1.6.6. Flujos Alternos / Excepciones
+#### 1.2.6.5. Flujos Alternos / Excepciones
 - **A1 — Documento no encontrado o no pertenece:**  
   Denegar acceso, mostrar mensaje y registrar auditoría.  
 - **A2 — Tipo no soportado para vista previa:**  
@@ -418,7 +418,7 @@
 
 ---
 
-### 1.6.7. Reglas de Negocio
+#### 1.2.6.6. Reglas de Negocio
 - **RN-01:** La **URL prefirmada** debe tener **expiración** corta (p. ej., 5–15 min) y ser de **uso único/scope limitado**.  
 - **RN-02:** Solo se muestran documentos **propios** del ciudadano autenticado.  
 - **RN-03:** El **estado de autenticación** (Autenticado / No autenticado) proviene de los metadatos del documento.  
@@ -426,7 +426,7 @@
 
 ---
 
-### 1.6.8. Requisitos No Funcionales (RNF)
+#### 1.2.6.7. Requisitos No Funcionales (RNF)
 - **Seguridad:** Control de acceso por propietario; URLs prefirmadas con expiración y permisos mínimos; TLS end-to-end.  
 - **Rendimiento:** Generación de URL y carga de metadatos con latencia aceptable (< 1–2 s p95).  
 - **Disponibilidad:** Reintentos controlados al generar URL; manejo de cache/buckets multi-región (si aplica).  
@@ -434,18 +434,15 @@
 
 ---
 
-### 1.6.9. Datos / Campos
+#### 1.2.6.8. Datos / Campos
 - **Entrada:** identificador del documento seleccionado.  
 - **Procesamiento:** validación de propiedad, consulta de metadatos, generación de URL prefirmada, render del visor.  
 - **Salida:** pantalla de detalle con metadatos y vista previa; acciones disponibles (**Eliminar**, **Autenticar**).
 
 
+### 1.2.7. UC-07 — Autenticar Documento
 
-# 1. Especificación de Casos de Uso
-
-## 1.7. UC-07 — Autenticar Documento
-
-### 1.7.2. Especificación del Caso de Uso
+#### 1.2.7.1. Especificación del Caso de Uso
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -457,12 +454,12 @@
 
 ---
 
-### 1.7.3. Precondiciones
+#### 1.2.7.2. Precondiciones
 1. El ciudadano **está autenticado** (UC-02).  
 2. El ciudadano se encuentra en el **detalle del documento (UC-06)**.  
 3. El documento está en estado **No autenticado**.  
 
-### 1.7.4. Postcondiciones
+#### 1.2.7.3. Postcondiciones
 - **Éxito:**  
   - El documento cambia su estado a **Autenticado**.  
   - Se actualiza el registro con **hash** verificado y **fecha de autenticación**.  
@@ -471,7 +468,7 @@
 
 ---
 
-### 1.7.5. Flujo Principal (Éxito)
+#### 1.2.7.4. Flujo Principal (Éxito)
 1) El ciudadano pulsa el botón **“Autenticar”** en el detalle del documento.  
 2) El sistema **verifica** que el documento no esté ya autenticado.  
 3) El sistema cambia su estado temporal a **“Autenticando”** y **envía solicitud** a **Autenticación Entity** con los datos requeridos.
@@ -483,7 +480,7 @@
 
 ---
 
-### 1.7.6. Flujos Alternos / Excepciones
+#### 1.2.7.5. Flujos Alternos / Excepciones
 - **A1 — Documento ya autenticado:**  
   El sistema no permite volver a autenticar; muestra mensaje “Documento ya autenticado”.  
 - **A2 — Fallo en el envío al Entity:**  
@@ -497,20 +494,20 @@
 
 ---
 
-### 1.7.7. Reglas de Negocio
+#### 1.2.7.6. Reglas de Negocio
 - **RN-01:** Un documento autenticado **no puede volver a autenticarse**.  
 - **RN-02:** El estado *En autenticación* debe reflejarse visualmente y bloquear acciones simultáneas.  
 
 ---
 
-### 1.7.8. Requisitos No Funcionales (RNF)
+#### 1.2.7.7. Requisitos No Funcionales (RNF)
 - **Disponibilidad:** Mecanismo de reintento ante fallos temporales del servicio de autenticación.  
 - **Rendimiento:** El tiempo total del proceso debe ser < 10 s promedio.  
 - **Usabilidad:** Feedback visual claro de estados; botón deshabilitado tras autenticación exitosa.  
 
 ---
 
-### 1.7.9. Datos / Campos
+#### 1.2.7.8. Datos / Campos
 - **Entrada:** Identificador del documento, hash, metadatos.  
 - **Procesamiento:** Validación de estado, envío a Autenticación Entity, manejo de respuesta.  
 - **Salida:** Documento actualizado (estado y metadata) y actualización visual del detalle.  
