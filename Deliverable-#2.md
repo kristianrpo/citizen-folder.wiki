@@ -1,6 +1,8 @@
 # 1. Use Cases
 
 ## 1.1. UML Diagram
+![diagrama use cases (3)](https://github.com/user-attachments/assets/f5b4af8c-ffe5-4c9d-9c3a-71c7e3aef246)
+
 ## 1.2. Use Case Specification
 
 ### 1.2.1. UC-01 — Citizen registration in Carpeta Ciudadana
