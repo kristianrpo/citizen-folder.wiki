@@ -1,514 +1,513 @@
-# 1. Casos de Uso
+# 1. Use Cases
 
-## 1.1. Diagrama UML
-## 1.2. Especificación de Casos de Uso
+## 1.1. UML Diagram
+## 1.2. Use Case Specification
 
-### 1.2.1. UC-01 — Registro de ciudadano en Carpeta Ciudadana
+### 1.2.1. UC-01 — Citizen registration in Carpeta Ciudadana
 
-#### 1.2.1.1. Especificación del Caso de Uso
+#### 1.2.1.1. Use Case Specification
 
-| **Campo** | **Descripción** |
+| **Field** | **Description** |
 |------------|----------------|
-| **Nombre** | Registro de ciudadano en Carpeta Ciudadana |
-| **Identificador** | UC-01 |
-| **Actores** | **Principal:** Ciudadano (Usuario) <br> **Secundario/externo:** Central Registry MinTIC (verificación y unicidad global) |
-| **Propósito / Objetivo** | Crear la cuenta del ciudadano en el Operador garantizando la unicidad nacional mediante consulta/registro en el Central Registry. |
-| **Disparador** | El ciudadano hace clic en “Registrarme” desde la landing o el navbar (CTA). |
+| **Name** | Citizen registration in Carpeta Ciudadana |
+| **Identifier** | UC-01 |
+| **Actors** | **Primary:** Citizen (User) <br> **Secondary/external:** Central Registry MinTIC (verification and global uniqueness) |
+| **Purpose / Objective** | Create the citizen’s account in the Operator, ensuring national uniqueness through query/registration in the Central Registry. |
+| **Trigger** | The citizen clicks “Register” from the landing or the navbar (CTA). |
 
 ---
 
-#### 1.2.1.2. Precondiciones
-1. El ciudadano **no debe estar registrado** en ningún operador (validación con Central Registry).  
-2. El portal del Operador está disponible junto con los servicios de autenticación.
+#### 1.2.1.2. Preconditions
+1. The citizen **must not be registered** with any operator (validation with Central Registry).  
+2. The Operator’s portal is available along with the authentication services.
 
-#### 1.2.1.3. Postcondiciones
-- **Éxito:**
-  - Cuenta creada en el Operador.  
-  - Identificación del ciudadano registrada en el Central Registry (evita duplicados).  
-  - Redirección a la página de **Login**.  
-- **Fracaso:**
-  - No se crea la cuenta; se informa el motivo y se registra auditoría (caída de servicios o fallas de validación).
-
----
-
-#### 1.2.1.4. Flujo Principal (Éxito)
-1. El ciudadano ingresa a la **landing** del Operador.  
-2. Hace clic en **“Registrarme”** (CTA/navbar).  
-3. El sistema muestra el **formulario** (datos obligatorios).  
-4. El ciudadano diligencia los campos y **acepta** el registro.  
-5. El sistema valida **formatos/completitud** (contraseña, correo).  
-6. El sistema consulta al **Central Registry** para verificar **unicidad** por identificación.  
-7. Si la identidad es **única**, el sistema **crea la cuenta** en el Operador y **registra** al ciudadano en el Central Registry.  
-8. El sistema muestra **“Cuenta creada exitosamente”** y **redirige a Login**.  
+#### 1.2.1.3. Postconditions
+- **Success:**
+  - Account created in the Operator.  
+  - Citizen identification registered in the Central Registry (prevents duplicates).  
+  - Redirect to the **Login** page.  
+- **Failure:**
+  - The account is not created; the reason is reported and auditing is recorded (service outages or validation failures).
 
 ---
 
-#### 1.2.1.5. Flujos Alternos / Excepciones
-- **A1 — Usuario ya registrado en otro operador:**  
-  Central Registry indica que la identificación ya existe → Denegar creación local y mostrar mensaje.
-
-- **A2 — Contraseña menor a 8 caracteres:**  
-  La contraseña no cumple la política → mostrar validación en línea y no continuar hasta corregir.
-
-- **A3 — Central Registry caído / no disponible:**  
-  Timeout o error al consultar → reintento breve; si persiste, interrumpir registro y mostrar mensaje.
-
----
-
-#### 1.2.1.6. Reglas de Negocio
-- **RN-01:** Unicidad nacional por identificación administrada por el Central Registry.  
-- **RN-02:** Contraseña ≥ 8 caracteres (puede incluir requisitos de complejidad).  
-- **RN-03:** Aceptación obligatoria de Términos y Política de Datos.
+#### 1.2.1.4. Main Flow (Success)
+1. The citizen goes to the Operator’s **landing**.  
+2. Clicks **“Register”** (CTA/navbar).  
+3. The system displays the **form** (required fields).  
+4. The citizen fills in the fields and **accepts** the registration.  
+5. The system validates **format/completeness** (password, email).  
+6. The system queries the **Central Registry** to verify **uniqueness** by identification.  
+7. If the identity is **unique**, the system **creates the account** in the Operator and **registers** the citizen in the Central Registry.  
+8. The system shows **“Account successfully created”** and **redirects to Login**.  
 
 ---
 
-#### 1.2.1.7. Requisitos No Funcionales (RNF)
-- **Seguridad:** Contraseñas con hashing seguro.  
-- **Disponibilidad:** Manejo de degradación si Central Registry está caído.  
-- **Usabilidad:** Validaciones en línea y mensajes claros para errores típicos.  
+#### 1.2.1.5. Alternate Flows / Exceptions
+- **A1 — User already registered with another operator:**  
+  Central Registry indicates that the identification already exists → Deny local creation and display a message.
+
+- **A2 — Password shorter than 8 characters:**  
+  The password does not meet the policy → show inline validation and do not continue until corrected.
+
+- **A3 — Central Registry down / unavailable:**  
+  Timeout or error when querying → brief retry; if it persists, stop registration and show a message.
 
 ---
 
-#### 1.2.1.8. Datos / Campos
-- **Entrada:** tipo/número de identificación, nombres, correo electrónico, contraseña, aceptación de términos.  
-- **Integraciones:**  
-  - *Central Registry:* consulta de unicidad y marcación de registro.  
-- **Salida:** confirmación de alta y redirección a **Login**.
+#### 1.2.1.6. Business Rules
+- **BR-01:** National uniqueness by identification managed by the Central Registry.  
+- **BR-02:** Password ≥ 8 characters (may include complexity requirements).  
+- **BR-03:** Mandatory acceptance of Terms and Data Policy.
 
-### 1.2.2. UC-02 — Autenticación de usuario en la plataforma
+---
 
-#### 1.2.2.1. Especificación del Caso de Uso
+#### 1.2.1.7. Non-Functional Requirements (NFR)
+- **Security:** Passwords with secure hashing.  
+- **Availability:** Degradation handling if Central Registry is down.  
+- **Usability:** Inline validations and clear messages for common errors.  
 
-| **Campo** | **Descripción** |
+---
+
+#### 1.2.1.8. Data / Fields
+- **Input:** ID type/number, first/last names, email, password, acceptance of terms.  
+- **Integrations:**  
+  - *Central Registry:* uniqueness check and registration flagging.  
+- **Output:** sign-up confirmation and redirect to **Login**.
+
+### 1.2.2. UC-02 — User authentication on the platform
+
+#### 1.2.2.1. Use Case Specification
+
+| **Field** | **Description** |
 |---|---|
-| **Nombre** | Autenticación de usuario (Login) |
-| **Identificador** | UC-02 |
-| **Actores** | **Principal:** Ciudadano (Usuario) |
-| **Propósito / Objetivo** | Permitir que el ciudadano inicie sesión para acceder a su perfil y funcionalidades (gestión de documentos, etc.). |
-| **Disparador** | El ciudadano hace clic en **“Iniciar sesión / Login”** en el portal, ingresa sus credenciales y confirma. |
+| **Name** | User Authentication (Login) |
+| **Identifier** | UC-02 |
+| **Actors** | **Primary:** Citizen (User) |
+| **Purpose / Objective** | Allow the citizen to log in to access their profile and features (document management, etc.). |
+| **Trigger** | The citizen clicks **“Log in / Login”** on the portal, enters their credentials, and confirms. |
 
 ---
 
-#### 1.2.2.2. Precondiciones
-1. El ciudadano **ya está registrado** y su cuenta se encuentra **activa**.  
-2. La plataforma y el servicio de autenticación está disponible.
+#### 1.2.2.2. Preconditions
+1. The citizen **is already registered** and their account is **active**.  
+2. The platform and the authentication service are available.
 
-#### 1.2.2.3. Postcondiciones
-- **Éxito:**
-  - El sistema **valida credenciales** y emite **JWT** (y refresh token).  
-  - Se crea **sesión** de usuario y se habilita el acceso al perfil/funcionalidades.
-- **Fracaso:**
-  - No se inicia sesión; se informa el motivo (credenciales inválidas, cuenta bloqueada, etc.) y se registra auditoría.
-
----
-
-#### 1.2.2.4. Flujo Principal (Éxito)
-1) El ciudadano navega al **portal** y selecciona **“Iniciar sesión”**.  
-2) El sistema presenta el **formulario** de login.  
-3) El ciudadano **ingresa correo y contraseña** y confirma.  
-4) El sistema **valida** formato mínimo y existencia del usuario.  
-5) El sistema **verifica la contraseña** contra el almacenamiento seguro (hash).  
-6) Si es correcto, el sistema **emite un JWT** (y refresh token) y **crea la sesión**.  
-7) El sistema **redirige** a la página principal con acceso a funcionalidades.
+#### 1.2.2.3. Postconditions
+- **Success:**
+  - The system **validates credentials** and issues a **JWT** (and refresh token).  
+  - A **user session** is created and access to profile/features is enabled.
+- **Failure:**
+  - Login does not start; the reason is reported (invalid credentials, blocked account, etc.) and auditing is recorded.
 
 ---
 
-#### 1.2.2.5. Flujos Alternos / Excepciones
-- **A1 — Credenciales inválidas:**  
-  Tras verificar, el sistema rechaza el login y muestra **“usuario y/o contraseña incorrectos”**. **Incrementa contador** de intentos fallidos.
-
-- **A2 — Cuenta bloqueada / demasiados intentos:**  
-  Si se superan *N* intentos (p. ej., 5), **bloquear temporalmente** la cuenta y mostrar mensaje con próximos pasos (espera X min, recuperar contraseña).
-
-- **A3 — Servicio no disponible:**  
-  Si el servicio de autenticación/JWT falla, informar indisponibilidad
-
----
-
-#### 1.2.2.6. Reglas de Negocio
-- **RN-01:** Las contraseñas se almacenan con **hashing seguro**.  
-- **RN-02:** **Bloqueo temporal** tras *N* intentos fallidos (configurable).  
-- **RN-03:** **JWT** con **expiración** definida y **rol** asociado.  
-- **RN-04:** Política de sesión (inactividad máxima; renovación vía refresh token).
+#### 1.2.2.4. Main Flow (Success)
+1) The citizen navigates to the **portal** and selects **“Log in”**.  
+2) The system presents the **login** form.  
+3) The citizen **enters email and password** and confirms.  
+4) The system **validates** minimum format and user existence.  
+5) The system **verifies the password** against secure storage (hash).  
+6) If correct, the system **issues a JWT** (and refresh token) and **creates the session**.  
+7) The system **redirects** to the home page with access to features.
 
 ---
 
-#### 1.2.2.7. Requisitos No Funcionales (RNF)
-- **Disponibilidad:** Manejo de degradación ante caídas del servicio de autenticación.  
-- **Usabilidad:** Mensajes claros; opción “Olvidé mi contraseña”.
+#### 1.2.2.5. Alternate Flows / Exceptions
+- **A1 — Invalid credentials:**  
+  After verification, the system rejects the login and shows **“incorrect username and/or password”**. **Increment failed-attempt counter**.
+
+- **A2 — Account locked / too many attempts:**  
+  If *N* attempts are exceeded (e.g., 5), **temporarily lock** the account and display a message with next steps (wait X min, recover password).
+
+- **A3 — Service unavailable:**  
+  If the authentication/JWT service fails, inform unavailability
 
 ---
 
-#### 1.2.2.8. Datos / Campos
-- **Entrada:** correo electrónico, contraseña.  
-- **Procesamiento:** validación de usuario, verificación de contraseña (hash), emisión de JWT (claims mínimos).  
-- **Salida:** confirmación de inicio de sesión, **JWT** (y refresh token), **redirección a página principal*.
+#### 1.2.2.6. Business Rules
+- **BR-01:** Passwords are stored with **secure hashing**.  
+- **BR-02:** **Temporary lock** after *N* failed attempts (configurable).  
+- **BR-03:** **JWT** with defined **expiration** and associated **role**.  
+- **BR-04:** Session policy (maximum inactivity; renewal via refresh token).
+
+---
+
+#### 1.2.2.7. Non-Functional Requirements (NFR)
+- **Availability:** Degradation handling in case of authentication service outages.  
+- **Usability:** Clear messages; “I forgot my password” option.
+
+---
+
+#### 1.2.2.8. Data / Fields
+- **Input:** email, password.  
+- **Processing:** user validation, password verification (hash), JWT issuance (minimum claims).  
+- **Output:** login confirmation, **JWT** (and refresh token), **redirect to home page*.
 
 
 
-### 1.2.3. UC-03 — Cargar documentos
+### 1.2.3. UC-03 — Upload documents
 
-#### 1.2.3.1. Especificación del Caso de Uso
+#### 1.2.3.1. Use Case Specification
 
-| **Campo** | **Descripción** |
+| **Field** | **Description** |
 |---|---|
-| **Nombre** | Cargar documentos |
-| **Identificador** | UC-03 |
-| **Actores** | **Principal:** Ciudadano (Usuario) |
-| **Propósito / Objetivo** | Permitir al ciudadano subir un documento a su Carpeta, almacenando el binario y metadatos (incluido hash de integridad), con validación de tamaño y tipo. |
-| **Disparador** | El ciudadano, desde el panel de documentos, selecciona **“Subir documento”**. |
+| **Name** | Upload documents |
+| **Identifier** | UC-03 |
+| **Actors** | **Primary:** Citizen (User) |
+| **Purpose / Objective** | Allow the citizen to upload a document to their Folder, storing the binary and metadata (including integrity hash), with size and type validation. |
+| **Trigger** | The citizen, from the documents panel, selects **“Upload document”**. |
 
 ---
 
-#### 1.2.3.2. Precondiciones
-1. El ciudadano **está autenticado** (UC-02).  
-2. La plataforma y el almacenamiento de documentos están disponibles.
+#### 1.2.3.2. Preconditions
+1. The citizen **is authenticated** (UC-02).  
+2. The platform and the document storage are available.
 
-#### 1.2.3.3. Postcondiciones
-- **Éxito:**
-  - El documento queda almacenado (binario) y se registran **metadatos**: título/nombre, tamaño, tipo MIME, **hash** (p. ej., SHA-256), fecha/hora, estado.
-  - El documento aparece en la **lista de documentos** del ciudadano.
-- **Fracaso:**
-  - No se almacena el documento; se informa la causa (tipo/tamaño no permitido, error de red/servidor) y se registra auditoría.
-
----
-
-#### 1.2.3.4. Flujo Principal (Éxito)
-1) El ciudadano abre el **panel de documentos** y pulsa **“Subir documento”**.  
-2) El sistema muestra el **selector** para elegir archivo.  
-3) El ciudadano selecciona un archivo válido (p. ej., `application/pdf`) y confirma.  
-4) El sistema **valida tipo y tamaño** (≤ **límite de MB** configurado).  
-5) El sistema procesa la **carga preliminar** del archivo.  
-6) El sistema calcula el **hash** del documento y prepara **metadatos**.  
-7) El ciudadano **confirma la subida** definitiva.  
-8) El sistema **almacena** el binario y persiste los **metadatos** (incluido hash).  
-9) El sistema muestra **“Documento cargado exitosamente”** y actualiza la **lista** con el nuevo documento.
+#### 1.2.3.3. Postconditions
+- **Success:**
+  - The document is stored (binary) and **metadata** are recorded: title/name, size, MIME type, **hash** (e.g., SHA-256), date/time, status.
+  - The document appears in the citizen’s **document list**.
+- **Failure:**
+  - The document is not stored; the cause is reported (disallowed type/size, network/server error) and auditing is recorded.
 
 ---
 
-#### 1.2.3.5. Flujos Alternos / Excepciones
-- **A1 — Tipo de archivo no permitido:**  
-  En el paso 4, si el tipo no está en la lista (p. ej., solo `application/pdf`), **rechazar** y mostrar política de formatos.
-
-- **A2 — Tamaño excede el máximo:**  
-  En el paso 4, si el tamaño supera el **límite de MB**, **rechazar** y mostrar el máximo permitido.
-
-- **A3 — Usuario cancela carga preliminar:**  
-  En el paso 5, si el usuario cancela, **descartar** y volver a la lista sin cambios permanentes.
-
----
-
-#### 1.2.3.6. Reglas de Negocio
-- **RN-01:** **Tipos permitidos**: al menos `application/pdf` (ampliable por política).  
-- **RN-02:** **Tamaño máximo** de archivo en **MB** (configurable).  
-- **RN-03:** Cálculo y almacenamiento de **hash** (p. ej., **SHA-256**) para integridad.  
-- **RN-04:** El documento queda asociado **únicamente** al ciudadano autenticado.
+#### 1.2.3.4. Main Flow (Success)
+1) The citizen opens the **documents panel** and clicks **“Upload document”**.  
+2) The system displays the **selector** to choose a file.  
+3) The citizen selects a valid file (e.g., `application/pdf`) and confirms.  
+4) The system **validates type and size** (≤ configured **MB limit**).  
+5) The system processes the file’s **pre-upload**.  
+6) The system calculates the document’s **hash** and prepares **metadata**.  
+7) The citizen **confirms the final upload**.  
+8) The system **stores** the binary and persists the **metadata** (including hash).  
+9) The system shows **“Document successfully uploaded”** and updates the **list** with the new document.
 
 ---
 
-#### 1.2.3.7. Requisitos No Funcionales (RNF)
-- **Seguridad:** Carga bajo **TLS**; control de acceso por usuario; hash seguro; sanitización del nombre de archivo.  
-- **Rendimiento:** Validación/confirmación con latencia aceptable; manejo de archivos grandes con feedback de progreso.  
-- **Disponibilidad:** Reintentos y mensajes claros ante fallas transitorias.  
-- **Usabilidad:** Estados de **pre-carga**, **confirmar** y **eliminar** visibles y accesibles.
+#### 1.2.3.5. Alternate Flows / Exceptions
+- **A1 — File type not allowed:**  
+  In step 4, if the type is not on the list (e.g., only `application/pdf`), **reject** and show the format policy.
+
+- **A2 — Size exceeds the maximum:**  
+  In step 4, if the size exceeds the **MB limit**, **reject** and show the maximum allowed.
+
+- **A3 — User cancels pre-upload:**  
+  In step 5, if the user cancels, **discard** and return to the list without permanent changes.
 
 ---
 
-#### 1.2.3.8. Datos / Campos
-- **Entrada:** archivo (binario).  
-- **Metadatos:** nombre de archivo, tamaño, **tipo MIME**, **hash (SHA-256)**, fecha/hora, estado (preliminar, cargado).  
-- **Salida:** confirmación de carga, documento en la **lista** del ciudadano.
+#### 1.2.3.6. Business Rules
+- **BR-01:** **Allowed types**: at least `application/pdf` (expandable by policy).  
+- **BR-02:** **Maximum file size** in **MB** (configurable).  
+- **BR-03:** Calculation and storage of **hash** (e.g., **SHA-256**) for integrity.  
+- **BR-04:** The document is associated **only** with the authenticated citizen.
+
+---
+
+#### 1.2.3.7. Non-Functional Requirements (NFR)
+- **Security:** Upload under **TLS**; per-user access control; secure hash; file name sanitization.  
+- **Performance:** Validation/confirmation with acceptable latency; handling large files with progress feedback.  
+- **Availability:** Retries and clear messages for transient failures.  
+- **Usability:** Visible and accessible **pre-upload**, **confirm**, and **delete** states.
+
+---
+
+#### 1.2.3.8. Data / Fields
+- **Input:** file (binary).  
+- **Metadata:** file name, size, **MIME type**, **hash (SHA-256)**, date/time, status (pre-uploaded, uploaded).  
+- **Output:** upload confirmation, document in the citizen’s **list**.
 
 
-### 1.2.4. UC-04 — Eliminar documentos
+### 1.2.4. UC-04 — Delete documents
 
-#### 1.2.4.1. Especificación del Caso de Uso
+#### 1.2.4.1. Use Case Specification
 
-| **Campo** | **Descripción** |
+| **Field** | **Description** |
 |---|---|
-| **Nombre** | Eliminar documentos |
-| **Identificador** | UC-04 |
-| **Actores** | **Principal:** Ciudadano (Usuario) |
-| **Propósito / Objetivo** | Permitir al ciudadano eliminar uno o varios documentos de su Carpeta y reflejar la eliminación en la lista de documentos. |
-| **Disparador** | El ciudadano, desde el panel/lista de documentos, elige **Eliminar** sobre un documento o selecciona **Varios** y usa **“Eliminar seleccionados”**. |
+| **Name** | Delete documents |
+| **Identifier** | UC-04 |
+| **Actors** | **Primary:** Citizen (User) |
+| **Purpose / Objective** | Allow the citizen to delete one or more documents from their Folder and reflect the deletion in the document list. |
+| **Trigger** | The citizen, from the documents panel/list, chooses **Delete** on a document or selects **Multiple** and uses **“Delete selected”**. |
 
 ---
 
-#### 1.2.4.2. Precondiciones
-1. El ciudadano **está autenticado** (UC-02).  
-2. Existen **documentos** en la carpeta del ciudadano.
+#### 1.2.4.2. Preconditions
+1. The citizen **is authenticated** (UC-02).  
+2. There are **documents** in the citizen’s folder.
 
-#### 1.2.4.3. Postcondiciones
-- **Éxito:**
-  - El/los documento(s) seleccionado(s) quedan **eliminados** (binario y metadatos) y **ya no aparecen** en la lista.
-- **Fracaso:**
-  - No se elimina nada; se informa el motivo (cancelación del usuario, error de servidor, documento inexistente) y se registra auditoría.
-
----
-
-#### 1.2.4.4. Flujo Principal (Éxito)
-**A) Eliminación individual**  
-1) El ciudadano pulsa **Eliminar** en un documento de la lista.  
-2) El sistema muestra un **diálogo de confirmación** (nombre del documento).  
-3) El ciudadano **confirma** la eliminación.  
-4) El sistema **elimina** el binario y sus **metadatos** asociados.  
-5) El sistema **actualiza** la lista y muestra **“Documento eliminado”**.
-
-**B) Eliminación múltiple**  
-1) El ciudadano pulsa eliminar todos los documentos.  
-2) El sistema muestra un **diálogo de confirmación** (cantidad a eliminar).  
-3) El ciudadano **confirma**.  
-4) El sistema elimina **todos** los documentos seleccionados (binario + metadatos).  
-5) El sistema **actualiza** la lista y muestra **“Documentos eliminados”**.
+#### 1.2.4.3. Postconditions
+- **Success:**
+  - The selected document(s) are **deleted** (binary and metadata) and **no longer appear** in the list.
+- **Failure:**
+  - Nothing is deleted; the reason is reported (user cancellation, server error, non-existent document) and auditing is recorded.
 
 ---
 
-#### 1.2.4.5. Flujos Alternos / Excepciones
-- **A1 — Cancelación por el usuario:**  
-  En los pasos de confirmación, si el usuario **cancela**, no se elimina nada y se mantiene la lista.
-- **A2 — Documento inexistente o ya eliminado:**  
-  Si al procesar no se encuentra el documento, **omitir** ese item, registrar incidencia y continuar (en múltiple) o informar (en individual).
-- **A3 — Error de servidor/almacenamiento:**  
-  Si falla la eliminación (binario o metadatos), **detener** la operación correspondiente, informar al usuario y registrar evento (permitir reintento).
-- **A4 — Falta de permisos (propiedad):**  
-  Si el documento no pertenece al ciudadano, **denegar** y registrar auditoría.
+#### 1.2.4.4. Main Flow (Success)
+**A) Individual deletion**  
+1) The citizen clicks **Delete** on a document in the list.  
+2) The system shows a **confirmation dialog** (document name).  
+3) The citizen **confirms** the deletion.  
+4) The system **deletes** the binary and its associated **metadata**.  
+5) The system **updates** the list and shows **“Document deleted”**.
+
+**B) Multiple deletion**  
+1) The citizen clicks delete all documents.  
+2) The system shows a **confirmation dialog** (quantity to delete).  
+3) The citizen **confirms**.  
+4) The system deletes **all** selected documents (binary + metadata).  
+5) The system **updates** the list and shows **“Documents deleted”**.
 
 ---
 
-#### 1.2.4.6. Reglas de Negocio
-- **RN-01:** Solo se pueden eliminar **documentos del ciudadano autenticado**.  
-- **RN-02:** La eliminación aplica a **binario** y **metadatos** (título, tipo, hash, etc.).  
-- **RN-03:** Confirmación explícita antes de eliminar (individual o múltiple).  
-- **RN-04 (opcional):** Política de **soft delete** vs **hard delete** (si aplica normativa, conservar en papelera X días).
+#### 1.2.4.5. Alternate Flows / Exceptions
+- **A1 — User cancellation:**  
+  In the confirmation steps, if the user **cancels**, nothing is deleted and the list is preserved.
+- **A2 — Non-existent or already deleted document:**  
+  If the document is not found during processing, **skip** that item, record the incident and continue (in multiple) or inform (in individual).
+- **A3 — Server/storage error:**  
+  If deletion fails (binary or metadata), **stop** the corresponding operation, inform the user, and record the event (allow retry).
+- **A4 — Lack of permissions (ownership):**  
+  If the document does not belong to the citizen, **deny** and record auditing.
 
 ---
 
-#### 1.2.4.7. Requisitos No Funcionales (RNF)
-- **Seguridad:** Verificación de **propiedad** y control de acceso; operaciones bajo **TLS**; auditoría de eliminación.  
-- **Rendimiento:** Eliminación múltiple con procesamiento eficiente y feedback de progreso (si aplica).  
-- **Disponibilidad:** Manejo robusto de errores y mensajes claros; operación idempotente donde sea posible.  
-- **Usabilidad:** Diálogo de confirmación claro; estados de cargando/éxito/error visibles.
+#### 1.2.4.6. Business Rules
+- **BR-01:** Only **documents of the authenticated citizen** can be deleted.  
+- **BR-02:** Deletion applies to **binary** and **metadata** (title, type, hash, etc.).  
+- **BR-03:** Explicit confirmation before deleting (individual or multiple).  
+- **BR-04 (optional):** **Soft delete** vs **hard delete** policy (if regulation applies, keep in trash for X days).
 
 ---
 
-#### 1.2.4.8. Datos / Campos
-- **Entrada:** identificadores de documento(s) a eliminar (uno o varios).  
-- **Procesamiento:** validación de propiedad, eliminación de **binario** y **metadatos**, auditoría.  
-- **Salida:** mensaje de confirmación y **lista de documentos actualizada**.
+#### 1.2.4.7. Non-Functional Requirements (NFR)
+- **Security:** **Ownership** verification and access control; operations under **TLS**; deletion auditing.  
+- **Performance:** Multiple deletion with efficient processing and progress feedback (if applicable).  
+- **Availability:** Robust error handling and clear messages; idempotent operation where possible.  
+- **Usability:** Clear confirmation dialog; visible loading/success/error states.
 
-### 1.2.5. UC-05 — Visualizar documentos
+---
 
-#### 1.2.5.1. Especificación del Caso de Uso
+#### 1.2.4.8. Data / Fields
+- **Input:** identifiers of document(s) to delete (one or several).  
+- **Processing:** ownership validation, deletion of **binary** and **metadata**, auditing.  
+- **Output:** confirmation message and **updated document list**.
 
-| **Campo** | **Descripción** |
+### 1.2.5. UC-05 — View documents
+
+#### 1.2.5.1. Use Case Specification
+
+| **Field** | **Description** |
 |---|---|
-| **Nombre** | Visualizar documentos |
-| **Identificador** | UC-05 |
-| **Actores** | **Principal:** Ciudadano (Usuario) |
-| **Propósito / Objetivo** | Permitir al ciudadano ver la **lista de documentos** que ha cargado, con su **metadata** (nombre, tamaño, tipo, estado de autenticación) y acciones disponibles (eliminar, detallar). |
-| **Disparador** | El ciudadano, desde el panel de documentos, navega a **“Mis documentos”** o ingresa al módulo de documentos tras autenticarse. |
+| **Name** | View documents |
+| **Identifier** | UC-05 |
+| **Actors** | **Primary:** Citizen (User) |
+| **Purpose / Objective** | Allow the citizen to view the **document list** they have uploaded, with its **metadata** (name, size, type, authentication status) and available actions (delete, details). |
+| **Trigger** | The citizen, from the documents panel, navigates to **“My documents”** or enters the documents module after authentication. |
 
 ---
 
-#### 1.2.5.2. Precondiciones
-1. El ciudadano **está autenticado** (UC-02).  
-2. Existen **documentos** previamente cargados **o** el sistema debe manejar el caso de lista vacía de forma amigable.
+#### 1.2.5.2. Preconditions
+1. The citizen **is authenticated** (UC-02).  
+2. There are **documents** previously uploaded **or** the system must handle the empty list case gracefully.
 
-#### 1.2.5.3. Postcondiciones
-- **Éxito:**  
-  - Se muestra la **lista** de documentos del ciudadano con su **metadata** y acciones disponibles.  
-- **Fracaso:**  
-  - No se muestra la lista; se informa el motivo (error de servidor/consulta) y se registra auditoría.
-
----
-
-#### 1.2.5.4. Flujo Principal (Éxito)
-1) El ciudadano accede al **panel de documentos**.  
-2) El sistema **consulta** los documentos del ciudadano y sus **metadatos**.  
-3) El sistema muestra la **lista/tablas** con:  
-   - **Nombre** del documento  
-   - **Tamaño (MB/KB)**  
-   - **Tipo MIME** (p. ej., `application/pdf`)  
-   - **Estado**: *Autenticado* / *No autenticado*  
-   - **Acciones**: **Eliminar**, **Ver detalle**  
-4) El ciudadano visualiza la lista y puede **interactuar** con las acciones disponibles (sin ejecutarlas aún).
+#### 1.2.5.3. Postconditions
+- **Success:**  
+  - The citizen’s **document list** is displayed with its **metadata** and available actions.  
+- **Failure:**  
+  - The list is not displayed; the reason is reported (server/query error) and auditing is recorded.
 
 ---
 
-#### 1.2.5.5. Flujos Alternos / Excepciones
-- **A1 — Lista vacía:**  
-  No hay documentos → mostrar **mensaje informativo** y **CTA “Subir documento”**.
-- **A2 — Paginación:**  
-  El ciudadano usa paginación; el sistema actualiza la lista.
-- **A3 — Error al consultar documentos:**  
-  Falla en la API/BD → mostrar mensaje de error, registro de evento y opción de **reintentar**.
-- **A4 — Inconsistencias de propiedad:**  
-  Si se detecta un documento que **no pertenece** al ciudadano, no mostrarlo y registrar auditoría.
+#### 1.2.5.4. Main Flow (Success)
+1) The citizen accesses the **documents panel**.  
+2) The system **queries** the citizen’s documents and their **metadata**.  
+3) The system displays the **list/tables** with:  
+   - **Document name**  
+   - **Size (MB/KB)**  
+   - **MIME type** (e.g., `application/pdf`)  
+   - **Status**: *Authenticated* / *Not authenticated*  
+   - **Actions**: **Delete**, **View details**  
+4) The citizen views the list and can **interact** with the available actions (without executing them yet).
 
 ---
 
-#### 1.2.5.6. Reglas de Negocio
-- **RN-01:** Mostrar **solo** documentos del ciudadano autenticado.  
-- **RN-02:** Los **estados** de documento (p. ej., *Autenticado* / *No autenticado*) se obtienen desde los metadatos del sistema.  
-- **RN-03:** Se debe manejar paginación cuando existan más de *N* registros.  
-- **RN-04:** Las acciones **Eliminar** y **Ver detalle** deben estar disponibles solo para documentos propios.
+#### 1.2.5.5. Alternate Flows / Exceptions
+- **A1 — Empty list:**  
+  No documents → display **informational message** and **“Upload document” CTA**.
+- **A2 — Pagination:**  
+  The citizen uses pagination; the system updates the list.
+- **A3 — Error when querying documents:**  
+  API/DB failure → show error message, record event, and provide a **retry** option.
+- **A4 — Ownership inconsistencies:**  
+  If a document is detected that **does not belong** to the citizen, do not display it and record auditing.
 
 ---
 
-#### 1.2.5.7. Requisitos No Funcionales (RNF)
-- **Seguridad:** Verificación de propiedad de documentos; sesión activa.  
-- **Rendimiento:** La consulta de documentos debe tener latencia < 2s en condiciones normales.  
-- **Usabilidad:** Interfaz clara con tabla o tarjetas; mensajes amigables para lista vacía o errores.
+#### 1.2.5.6. Business Rules
+- **BR-01:** Display **only** documents of the authenticated citizen.  
+- **BR-02:** Document **statuses** (e.g., *Authenticated* / *Not authenticated*) are obtained from the system metadata.  
+- **BR-03:** Pagination must be handled when there are more than *N* records.  
+- **BR-04:** **Delete** and **View details** actions must be available only for own documents.
 
 ---
 
-#### 1.2.5.8. Datos / Campos
-- **Entrada:** Ninguna explícita (solo sesión activa del usuario).  
-- **Procesamiento:** Consulta de documentos del ciudadano y carga de metadatos asociados.  
-- **Salida:** Lista con metadatos de cada documento: nombre, tipo, tamaño, estado, fecha y acciones disponibles.
+#### 1.2.5.7. Non-Functional Requirements (NFR)
+- **Security:** Verification of document ownership; active session.  
+- **Performance:** Document query must have latency < 2s under normal conditions.  
+- **Usability:** Clear interface with table or cards; friendly messages for empty list or errors.
+
+---
+
+#### 1.2.5.8. Data / Fields
+- **Input:** None explicit (only active user session).  
+- **Processing:** Query citizen’s documents and load associated metadata.  
+- **Output:** List with metadata for each document: name, type, size, status, date, and available actions.
 
 
 
-### 1.2.6. UC-06 — Ver detalle de documento
+### 1.2.6. UC-06 — View document details
 
-#### 1.2.6.1. Especificación del Caso de Uso
+#### 1.2.6.1. Use Case Specification
 
-| **Campo** | **Descripción** |
+| **Field** | **Description** |
 |---|---|
-| **Nombre** | Ver detalle de documento |
-| **Identificador** | UC-06 |
-| **Actores** | **Principal:** Ciudadano (Usuario)  |
-| **Propósito / Objetivo** | Permitir al ciudadano visualizar el **detalle** de un documento propio: metadatos completos y **vista previa** mediante **URL prefirmada temporal**; además, ofrecer acciones como **Eliminar** y **Autenticar documento**. |
-| **Disparador** | El ciudadano selecciona un documento desde **“Visualizar documentos (lista)”** o accede al detalle mediante un enlace del sistema. |
+| **Name** | View document details |
+| **Identifier** | UC-06 |
+| **Actors** | **Primary:** Citizen (User)  |
+| **Purpose / Objective** | Allow the citizen to view the **details** of their own document: complete metadata and **preview** via **temporary pre-signed URL**; also, offer actions such as **Delete** and **Authenticate document**. |
+| **Trigger** | The citizen selects a document from **“View documents (list)”** or accesses the details via a system link. |
 
 ---
 
-#### 1.2.6.2. Precondiciones
-1. El ciudadano **está autenticado** (UC-02).  
-2. El **documento existe** y **pertenece** al ciudadano.  
-3. El documento es de un **tipo soportado** para vista previa.
+#### 1.2.6.2. Preconditions
+1. The citizen **is authenticated** (UC-02).  
+2. The **document exists** and **belongs** to the citizen.  
+3. The document is of a **supported type** for preview.
 
-#### 1.2.6.3. Postcondiciones
-- **Éxito:**  
-  - Se muestran los **metadatos** y la **vista previa** (mediante URL prefirmada con expiración limitada).  
-- **Fracaso:**  
-  - Se informa el motivo (no existe, sin permisos, error generando URL, etc.) y se registra auditoría.
-
----
-
-#### 1.2.6.4. Flujo Principal (Éxito)
-1) El ciudadano selecciona un **documento** desde la lista.  
-2) El sistema **valida propiedad y permisos** sobre el documento.  
-3) El sistema **recupera metadatos** (nombre, tipo MIME, tamaño, hash, estado de autenticación, fecha).  
-4) El sistema **genera una URL prefirmada temporal** para vista previa (tiempo de expiración configurable).  
-5) El sistema muestra el **detalle**: metadatos + **visor/preview** usando la URL prefirmada.  
-6) El sistema ofrece **acciones**: **Eliminar** y **Autenticar documento** (esta última dispara UC-07).
+#### 1.2.6.3. Postconditions
+- **Success:**  
+  - **Metadata** and **preview** are displayed (via pre-signed URL with limited expiration).  
+- **Failure:**  
+  - The reason is reported (does not exist, no permissions, error generating URL, etc.) and auditing is recorded.
 
 ---
 
-#### 1.2.6.5. Flujos Alternos / Excepciones
-- **A1 — Documento no encontrado o no pertenece:**  
-  Denegar acceso, mostrar mensaje y registrar auditoría.  
-- **A2 — Tipo no soportado para vista previa:**  
-  Mostrar metadatos; no cargar visor embebido.  
-- **A3 — Usuario no autenticado (sesión expirada):**  
-  Redirigir a **Autenticarse (UC-02)** y, al volver, retomar el detalle.  
-- **A4 — Error de servidor/almacenamiento:**  
-  Mostrar mensaje, registrar evento y ofrecer reintentar.
+#### 1.2.6.4. Main Flow (Success)
+1) The citizen selects a **document** from the list.  
+2) The system **validates ownership and permissions** on the document.  
+3) The system **retrieves metadata** (name, MIME type, size, hash, authentication status, date).  
+4) The system **generates a temporary pre-signed URL** for preview (configurable expiration time).  
+5) The system displays the **details**: metadata + **viewer/preview** using the pre-signed URL.  
+6) The system offers **actions**: **Delete** and **Authenticate document** (the latter triggers UC-07).
 
 ---
 
-#### 1.2.6.6. Reglas de Negocio
-- **RN-01:** La **URL prefirmada** debe tener **expiración** corta (p. ej., 5–15 min) y ser de **uso único/scope limitado**.  
-- **RN-02:** Solo se muestran documentos **propios** del ciudadano autenticado.  
-- **RN-03:** El **estado de autenticación** (Autenticado / No autenticado) proviene de los metadatos del documento.  
-- **RN-04:** La acción **Autenticar documento** se gestiona a través de **UC-07**, integrando con **Autenticación Entity**.
+#### 1.2.6.5. Alternate Flows / Exceptions
+- **A1 — Document not found or does not belong:**  
+  Deny access, display message, and record auditing.  
+- **A2 — Type not supported for preview:**  
+  Display metadata; do not load embedded viewer.  
+- **A3 — User not authenticated (expired session):**  
+  Redirect to **Authenticate (UC-02)** and, upon return, resume the details.  
+- **A4 — Server/storage error:**  
+  Display message, record event, and offer to retry.
 
 ---
 
-#### 1.2.6.7. Requisitos No Funcionales (RNF)
-- **Seguridad:** Control de acceso por propietario; URLs prefirmadas con expiración y permisos mínimos; TLS end-to-end.  
-- **Rendimiento:** Generación de URL y carga de metadatos con latencia aceptable (< 1–2 s p95).  
-- **Disponibilidad:** Reintentos controlados al generar URL; manejo de cache/buckets multi-región (si aplica).  
-- **Usabilidad:** Visor claro con acciones visibles (Eliminar, Autenticar); manejo de tipos no soportados con fallback a descarga.
+#### 1.2.6.6. Business Rules
+- **BR-01:** The **pre-signed URL** must have a **short expiration** (e.g., 5–15 min) and be **single-use/limited in scope**.  
+- **BR-02:** Only **own** documents of the authenticated citizen are displayed.  
+- **BR-03:** The **authentication status** (Authenticated / Not authenticated) comes from the document’s metadata.  
+- **BR-04:** The **Authenticate document** action is managed through **UC-07**, integrating with the **Authentication Entity**.
 
 ---
 
-#### 1.2.6.8. Datos / Campos
-- **Entrada:** identificador del documento seleccionado.  
-- **Procesamiento:** validación de propiedad, consulta de metadatos, generación de URL prefirmada, render del visor.  
-- **Salida:** pantalla de detalle con metadatos y vista previa; acciones disponibles (**Eliminar**, **Autenticar**).
+#### 1.2.6.7. Non-Functional Requirements (NFR)
+- **Security:** Access control by owner; pre-signed URLs with expiration and minimal permissions; end-to-end TLS.  
+- **Performance:** URL generation and metadata loading with acceptable latency (< 1–2 s p95).  
+- **Availability:** Controlled retries when generating URL; multi-region cache/buckets (if applicable).  
+- **Usability:** Clear viewer with visible actions (Delete, Authenticate); handle unsupported types with fallback to download.
+
+---
+
+#### 1.2.6.8. Data / Fields
+- **Input:** selected document identifier.  
+- **Processing:** ownership validation, metadata query, pre-signed URL generation, viewer render.  
+- **Output:** details screen with metadata and preview; available actions (**Delete**, **Authenticate**).
 
 
-### 1.2.7. UC-07 — Autenticar Documento
+### 1.2.7. UC-07 — Authenticate Document
 
-#### 1.2.7.1. Especificación del Caso de Uso
+#### 1.2.7.1. Use Case Specification
 
-| **Campo** | **Descripción** |
+| **Field** | **Description** |
 |---|---|
-| **Nombre** | Autenticar Documento |
-| **Identificador** | UC-07 |
-| **Actores** | **Principal:** Ciudadano (Usuario) <br> **Secundario:** Autenticación Entity (servicio externo) |
-| **Propósito / Objetivo** | Permitir al ciudadano **autenticar** un documento, enviándolo a **Autenticación Entity** para su validación. El sistema gestiona los estados del documento: *No autenticado → En autenticación → Autenticado*. |
-| **Disparador** | El ciudadano, desde el detalle del documento (UC-06), hace clic en el botón **“Autenticar”**. |
+| **Name** | Authenticate Document |
+| **Identifier** | UC-07 |
+| **Actors** | **Primary:** Citizen (User) <br> **Secondary:** Authentication Entity (external service) |
+| **Purpose / Objective** | Allow the citizen to **authenticate** a document by sending it to the **Authentication Entity** for validation. The system manages the document states: *Not authenticated → Authenticating → Authenticated*. |
+| **Trigger** | The citizen, from the document details (UC-06), clicks the **“Authenticate”** button. |
 
 ---
 
-#### 1.2.7.2. Precondiciones
-1. El ciudadano **está autenticado** (UC-02).  
-2. El ciudadano se encuentra en el **detalle del documento (UC-06)**.  
-3. El documento está en estado **No autenticado**.  
+#### 1.2.7.2. Preconditions
+1. The citizen **is authenticated** (UC-02).  
+2. The citizen is on the **document details (UC-06)**.  
+3. The document is in **Not authenticated** status.  
 
-#### 1.2.7.3. Postcondiciones
-- **Éxito:**  
-  - El documento cambia su estado a **Autenticado**.  
-  - Se actualiza el registro con **hash** verificado y **fecha de autenticación**.  
-- **Fracaso:**  
-  - El documento permanece en su estado previo y se informa el motivo del fallo (error de red, validación o respuesta del Entity).  
-
----
-
-#### 1.2.7.4. Flujo Principal (Éxito)
-1) El ciudadano pulsa el botón **“Autenticar”** en el detalle del documento.  
-2) El sistema **verifica** que el documento no esté ya autenticado.  
-3) El sistema cambia su estado temporal a **“Autenticando”** y **envía solicitud** a **Autenticación Entity** con los datos requeridos.
-4) **Autenticación Entity** procesa la solicitud y responde con **éxito o fallo**.  
-5) Si la autenticación es exitosa, el sistema cambia el estado del documento a **“Autenticado”** y actualiza su metadata.  
-6) El sistema **refresca la vista** del detalle del documento mostrando:  
-   - Estado: *Autenticado* (color verde)  
-   - Botón **“Autenticar”** deshabilitado  
+#### 1.2.7.3. Postconditions
+- **Success:**  
+  - The document changes its status to **Authenticated**.  
+  - The record is updated with **verified hash** and **authentication date**.  
+- **Failure:**  
+  - The document remains in its previous status and the reason for failure is reported (network error, validation, or Entity response).  
 
 ---
 
-#### 1.2.7.5. Flujos Alternos / Excepciones
-- **A1 — Documento ya autenticado:**  
-  El sistema no permite volver a autenticar; muestra mensaje “Documento ya autenticado”.  
-- **A2 — Fallo en el envío al Entity:**  
-  Error de red o servicio caído → se reintenta el envío al mismo por un tiempo determinado.  
-- **A3 — Respuesta negativa del Entity:**  
-  Autenticación rechazada → estado “No autenticado”, se registra evento con motivo.  
+#### 1.2.7.4. Main Flow (Success)
+1) The citizen clicks the **“Authenticate”** button in the document details.  
+2) The system **verifies** that the document is not already authenticated.  
+3) The system temporarily changes its status to **“Authenticating”** and **sends a request** to the **Authentication Entity** with the required data.
+4) The **Authentication Entity** processes the request and responds with **success or failure**.  
+5) If authentication is successful, the system changes the document status to **“Authenticated”** and updates its metadata.  
+6) The system **refreshes the view** of the document details showing:  
+   - Status: *Authenticated* (green color)  
+   - **“Authenticate”** button disabled  
+
+---
+
+#### 1.2.7.5. Alternate Flows / Exceptions
+- **A1 — Document already authenticated:**  
+  The system does not allow re-authentication; shows message “Document already authenticated”.  
+- **A2 — Failure sending to the Entity:**  
+  Network error or service down → the sending is retried for a determined time.  
+- **A3 — Negative response from the Entity:**  
+  Authentication rejected → status “Not authenticated”, event recorded with reason.  
 - **A4 — Timeout:**  
-  Si no se recibe respuesta dentro del tiempo límite, se marca como no exitoso. 
-- **A5 — Usuario no autenticado:**  
-  Si la sesión expira, redirigir a **UC-02** antes de reintentar.  
+  If no response is received within the time limit, it is marked as unsuccessful. 
+- **A5 — User not authenticated:**  
+  If the session expires, redirect to **UC-02** before retrying.  
 
 ---
 
-#### 1.2.7.6. Reglas de Negocio
-- **RN-01:** Un documento autenticado **no puede volver a autenticarse**.  
-- **RN-02:** El estado *En autenticación* debe reflejarse visualmente y bloquear acciones simultáneas.  
+#### 1.2.7.6. Business Rules
+- **BR-01:** An authenticated document **cannot be authenticated again**.  
+- **BR-02:** The *Authenticating* status must be visually reflected and block simultaneous actions.  
 
 ---
 
-#### 1.2.7.7. Requisitos No Funcionales (RNF)
-- **Disponibilidad:** Mecanismo de reintento ante fallos temporales del servicio de autenticación.  
-- **Rendimiento:** El tiempo total del proceso debe ser < 10 s promedio.  
-- **Usabilidad:** Feedback visual claro de estados; botón deshabilitado tras autenticación exitosa.  
+#### 1.2.7.7. Non-Functional Requirements (NFR)
+- **Availability:** Retry mechanism for temporary authentication service failures.  
+- **Performance:** Total process time must be < 10 s on average.  
+- **Usability:** Clear visual feedback of statuses; button disabled after successful authentication.  
 
 ---
 
-#### 1.2.7.8. Datos / Campos
-- **Entrada:** Identificador del documento, hash, metadatos.  
-- **Procesamiento:** Validación de estado, envío a Autenticación Entity, manejo de respuesta.  
-- **Salida:** Documento actualizado (estado y metadata) y actualización visual del detalle.  
-
+#### 1.2.7.8. Data / Fields
+- **Input:** Document identifier, hash, metadata.  
+- **Processing:** Status validation, sending to Authentication Entity, response handling.  
+- **Output:** Updated document (status and metadata) and visual update of the details.  
