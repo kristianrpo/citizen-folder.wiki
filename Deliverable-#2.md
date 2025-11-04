@@ -528,7 +528,7 @@ It identifies the logical layers and components that define the core functionali
   - *Authentication & Identity*: manages user registration, login, token refresh, and identity validation.  
   - *Documents Management*: handles upload, view, detail, delete, and authentication of documents.  
   - *External Connectivity*: orchestrates communication with external entities for document validation and registry verification.  
-- **Repositories**, which store authentication data, document metadata, object files, connectivity state, and message idempotency records.  
+- **Repositories**, which manage logical store authentication data, document metadata, object files, connectivity state, and message idempotency records (repository pattern with the implementation).  
 - **Event Bus**, which enables asynchronous communication between components using events (publish/subscribe model).  
 - **External Services**, such as the *Authentication Entity Service* and the *Central Registry Service*, that provide government-level validation and registry operations.
 
