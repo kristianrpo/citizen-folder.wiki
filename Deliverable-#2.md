@@ -512,4 +512,8 @@
 #### 1.2.7.8. Data / Fields
 - **Input:** Document identifier, hash, metadata.  
 - **Processing:** Status validation, sending to Authentication Entity, response handling.  
-- **Output:** Updated document (status and metadata) and visual update of the details.  
+- **Output:** Updated document (status and metadata) and visual update of the details. 
+
+# 2. Component Diagrams
+## 2.1. Logical
+## 2.2. Technical
