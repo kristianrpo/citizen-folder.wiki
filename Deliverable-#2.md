@@ -514,6 +514,24 @@
 - **Processing:** Status validation, sending to Authentication Entity, response handling.  
 - **Output:** Updated document (status and metadata) and visual update of the details. 
 
-# 2. Component Diagrams
-## 2.1. Logical
-## 2.2. Technical
+# 2. Component Diagrams  
+## 2.1 Logical Component Diagram  
+
+The logical component diagram represents the **functional architecture** of the *Carpeta Ciudadana* system.  
+It illustrates the **main business components**, their **responsibilities**, and the **interactions** between them — independently of the technologies used to implement them.
+
+This view focuses on **what the system does**, not how it is deployed.  
+It identifies the logical layers and components that define the core functionality of the solution, including:
+
+- **Web UI** and **API Gateway**, which expose public APIs to citizens and route incoming requests.  
+- **Business Services**, such as:
+  - *Authentication & Identity*: manages user registration, login, token refresh, and identity validation.  
+  - *Documents Management*: handles upload, view, detail, delete, and authentication of documents.  
+  - *External Connectivity*: orchestrates communication with external entities for document validation and registry verification.  
+- **Repositories**, which store authentication data, document metadata, object files, connectivity state, and message idempotency records.  
+- **Event Bus**, which enables asynchronous communication between components using events (publish/subscribe model).  
+- **External Services**, such as the *Authentication Entity Service* and the *Central Registry Service*, that provide government-level validation and registry operations.
+
+This logical view emphasizes **dependencies, data flow, and collaboration** among the main subsystems, providing a high-level understanding of the software structure before mapping it to specific technologies or deployments.
+
+![diagrama de componentes logico (1)](https://github.com/user-attachments/assets/a27c580e-1e5b-4139-b353-d9ff9426e5e1)
