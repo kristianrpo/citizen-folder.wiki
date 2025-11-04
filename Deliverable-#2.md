@@ -364,3 +364,74 @@
 - **Procesamiento:** Consulta de documentos del ciudadano y carga de metadatos asociados.  
 - **Salida:** Lista con metadatos de cada documento: nombre, tipo, tamaño, estado, fecha y acciones disponibles.
 
+
+
+## 1.6. UC-06 — Ver detalle de documento
+
+### 1.6.2. Especificación del Caso de Uso
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Nombre** | Ver detalle de documento |
+| **Identificador** | UC-06 |
+| **Actores** | **Principal:** Ciudadano (Usuario) <br> **Secundario (en acción opcional):** Autenticación Entity (servicio externo para verificación) |
+| **Propósito / Objetivo** | Permitir al ciudadano visualizar el **detalle** de un documento propio: metadatos completos y **vista previa** mediante **URL prefirmada temporal**; además, ofrecer acciones como **Eliminar** y **Autenticar documento**. |
+| **Disparador** | El ciudadano selecciona un documento desde **“Visualizar documentos (lista)”** o accede al detalle mediante un enlace del sistema. |
+
+---
+
+### 1.6.3. Precondiciones
+1. El ciudadano **está autenticado** (UC-02).  
+2. El **documento existe** y **pertenece** al ciudadano.  
+3. El documento es de un **tipo soportado** para vista previa.
+
+### 1.6.4. Postcondiciones
+- **Éxito:**  
+  - Se muestran los **metadatos** y la **vista previa** (mediante URL prefirmada con expiración limitada).  
+- **Fracaso:**  
+  - Se informa el motivo (no existe, sin permisos, error generando URL, etc.) y se registra auditoría.
+
+---
+
+### 1.6.5. Flujo Principal (Éxito)
+1) El ciudadano selecciona un **documento** desde la lista.  
+2) El sistema **valida propiedad y permisos** sobre el documento.  
+3) El sistema **recupera metadatos** (nombre, tipo MIME, tamaño, hash, estado de autenticación, fecha).  
+4) El sistema **genera una URL prefirmada temporal** para vista previa (tiempo de expiración configurable).  
+5) El sistema muestra el **detalle**: metadatos + **visor/preview** usando la URL prefirmada.  
+6) El sistema ofrece **acciones**: **Eliminar** y **Autenticar documento** (esta última dispara UC-07).
+
+---
+
+### 1.6.6. Flujos Alternos / Excepciones
+- **A1 — Documento no encontrado o no pertenece:**  
+  Denegar acceso, mostrar mensaje y registrar auditoría.  
+- **A2 — Tipo no soportado para vista previa:**  
+  Mostrar metadatos; no cargar visor embebido.  
+- **A3 — Usuario no autenticado (sesión expirada):**  
+  Redirigir a **Autenticarse (UC-02)** y, al volver, retomar el detalle.  
+- **A4 — Error de servidor/almacenamiento:**  
+  Mostrar mensaje, registrar evento y ofrecer reintentar.
+
+---
+
+### 1.6.7. Reglas de Negocio
+- **RN-01:** La **URL prefirmada** debe tener **expiración** corta (p. ej., 5–15 min) y ser de **uso único/scope limitado**.  
+- **RN-02:** Solo se muestran documentos **propios** del ciudadano autenticado.  
+- **RN-03:** El **estado de autenticación** (Autenticado / No autenticado) proviene de los metadatos del documento.  
+- **RN-04:** La acción **Autenticar documento** se gestiona a través de **UC-07**, integrando con **Autenticación Entity**.
+
+---
+
+### 1.6.8. Requisitos No Funcionales (RNF)
+- **Seguridad:** Control de acceso por propietario; URLs prefirmadas con expiración y permisos mínimos; TLS end-to-end.  
+- **Rendimiento:** Generación de URL y carga de metadatos con latencia aceptable (< 1–2 s p95).  
+- **Disponibilidad:** Reintentos controlados al generar URL; manejo de cache/buckets multi-región (si aplica).  
+- **Usabilidad:** Visor claro con acciones visibles (Eliminar, Autenticar); manejo de tipos no soportados con fallback a descarga.
+
+---
+
+### 1.6.9. Datos / Campos
+- **Entrada:** identificador del documento seleccionado.  
+- **Procesamiento:** validación de propiedad, consulta de metadatos, generación de URL prefirmada, render del visor.  
+- **Salida:** pantalla de detalle con metadatos y vista previa; acciones disponibles (**Eliminar**, **Autenticar**).
