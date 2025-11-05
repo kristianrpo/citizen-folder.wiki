@@ -536,23 +536,23 @@ This logical view emphasizes **dependencies, data flow, and collaboration** amon
 
 ![diagrama de componentes logico (1)](https://github.com/user-attachments/assets/a27c580e-1e5b-4139-b353-d9ff9426e5e1)
 
-## 3.1 Sequence diagrams
+# 3. Sequence diagrams
 
-### 3.1.1 UC-01 Citizen Registration
+## 3.1 UC-01 Citizen Registration
 
 This use case describes how a new citizen creates an account in the Operator’s portal while ensuring national uniqueness through the Central Registry (MinTIC). After the user submits the registration form, the system validates data, checks uniqueness with the Central Registry, registers the citizen centrally, and provisions credentials with the Identity/Auth service. On success, the user receives a confirmation and is redirected to Login; on failure (e.g., duplicates or service outage), the system explains the reason and records the event.
 
 
 <img width="1075" height="847" alt="UC-01_Citizen_Registration(sequence_diagram)" src="https://github.com/user-attachments/assets/acfc7a6f-2909-41c3-a862-a222c09a9035" />
 
-### 3.1.2 UC-02 — User Authentication (Login)
+## 3.2 UC-02 — User Authentication (Login)
 
 This use case describes how a registered citizen logs into the Carpeta Ciudadana platform to access their personal folder and services. The user enters their email and password, and the system validates the credentials against securely stored data. If successful, a JWT token (and refresh token) is issued to create an authenticated session, granting access to the user’s dashboard. In case of invalid credentials or excessive failed attempts, the system blocks login temporarily and displays a clear error message.
 
 <img width="805" height="554" alt="UC-02_User_Auth(sequence_diagram)" src="https://github.com/user-attachments/assets/fca77d0a-07ca-435c-9c01-89b17302cfa4" />
 
 
-### 3.1.3 UC-07 Authenticate Document
+## 3.3 UC-07 Authenticate Document
 
 This use case describes how a citizen authenticates a document through the Authentication Entity, an external government service. When the user initiates the authentication process from the document details view, the system verifies that the document is eligible, updates its status to Authenticating, and sends the metadata and hash to the external entity. The entity validates the document’s integrity and returns a result. On success, the document’s status becomes Authenticated with an updated timestamp; on failure, the system reports the reason and logs the event for auditing.
 
