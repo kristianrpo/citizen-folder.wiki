@@ -558,8 +558,6 @@ This use case describes how a citizen authenticates a document through the Authe
 
 <img width="1165" height="979" alt="UC-07_Authenticate_Document(sequence_diagram)" src="https://github.com/user-attachments/assets/b3131ac8-2890-46e7-9b45-1c70668ce6d0" />
 
-### 2.2.2 
-
 
 
 
