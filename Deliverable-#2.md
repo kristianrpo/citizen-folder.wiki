@@ -536,6 +536,31 @@ This logical view emphasizes **dependencies, data flow, and collaboration** amon
 
 ![diagrama de componentes logico (1)](https://github.com/user-attachments/assets/a27c580e-1e5b-4139-b353-d9ff9426e5e1)
 
+
+
+
+## 2.2 Technical Component Diagram
+
+The **Technical Component Diagram** illustrates the technological implementation and physical structure of the *Citizen Folder* platform.  
+It focuses on how the logical components are realized through specific technologies, databases, and communication protocols.
+
+This view shows elements that support the logical componentes in production: microservices, integrations, data stores, and monitoring tools.  
+The architecture follows a **microservices-based** and **event-driven** model, where services communicate via **REST APIs** and **RabbitMQ** for asynchronous messaging.
+
+At the top, the **Web UI** (Next.js + TypeScript + TailwindCSS) interacts through the **AWS API Gateway**, which routes traffic securely to backend services.  
+The core business services — **Authentication & Identity** and **Documents Management** — are both implemented in **Go using the Gin framework**, exposing REST endpoints for user management and document operations.  
+These services use a mix of **PostgreSQL**, **Redis**, **DynamoDB**, and **MinIO/S3** for persistence, combining relational, NoSQL, and object storage approaches.
+
+An **External Connectivity Service** (TypeScript + Bun + Elysia) handles integrations with external registries and authentication entities.  
+All services emit and consume domain events through **RabbitMQ**, ensuring loose coupling and scalability.
+
+For observability, **Prometheus** collects metrics from all services, **Grafana** visualizes them, and **Alertmanager** handles automated alerts.  
+This setup provides a full monitoring and health-tracking pipeline across all components.
+
+![COMPONENTES TECNICOS](https://github.com/user-attachments/assets/ac5be63e-9a94-4602-b42e-4d9f43cad302)
+
+
+
 # 3. Sequence diagrams
 
 ## 3.1 UC-01 Citizen Registration
