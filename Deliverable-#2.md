@@ -534,4 +534,13 @@ It identifies the logical layers and components that define the core functionali
 
 This logical view emphasizes **dependencies, data flow, and collaboration** among the main subsystems, providing a high-level understanding of the software structure before mapping it to specific technologies or deployments.
 
+## 2.2 Sequence diagrams
+
+### 2.2.1 UC-01 Citizen Registration
+
+This use case describes how a new citizen creates an account in the Operator’s portal while ensuring national uniqueness through the Central Registry (MinTIC). After the user submits the registration form, the system validates data, checks uniqueness with the Central Registry, registers the citizen centrally, and provisions credentials with the Identity/Auth service. On success, the user receives a confirmation and is redirected to Login; on failure (e.g., duplicates or service outage), the system explains the reason and records the event.
+<img width="1075" height="847" alt="UC-01_Citizen_Registration(sequence_diagram)" src="https://github.com/user-attachments/assets/acfc7a6f-2909-41c3-a862-a222c09a9035" />
+
+
+
 ![diagrama de componentes logico (1)](https://github.com/user-attachments/assets/a27c580e-1e5b-4139-b353-d9ff9426e5e1)
