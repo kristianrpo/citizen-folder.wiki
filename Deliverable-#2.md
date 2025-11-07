@@ -658,7 +658,7 @@ This decision enables **scalability, resilience, and modularity**, while leverag
 
 ---
 
-# **5.2. Impacts and Implications**
+## **5.2. Impacts and Implications**
 
 |**Aspect**|**Implication**|
 |---|---|
@@ -673,7 +673,7 @@ This decision enables **scalability, resilience, and modularity**, while leverag
 
 ---
 
-# **5.3. Problem & Constraints**
+## **5.3. Problem & Constraints**
 
 ### **5.3.1. Problem**
 
