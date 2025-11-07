@@ -653,9 +653,9 @@ The architecture covers:
 
 This section describes the architecture and deployment design for the system, detailing how each component interacts across AWS services and Kubernetes environments.
 
-<img width="3491" height="3131" alt="DIAGRAMA DE DESPLIEGUE FINAL drawio" src="https://github.com/user-attachments/assets/938a7b28-86f1-4a60-9b7d-b63557a6a112" />
+![Deployment diagram](https://github.com/user-attachments/assets/938a7b28-86f1-4a60-9b7d-b63557a6a112)
 
-
+[Click here to detail diagram with diagram.io](https://drive.google.com/file/d/1qrlqfra3h_OQKhyo6_En_gJQMl7X0Jdw/view?usp=sharing)
 
 ## 4.1 Client Interaction Layer
 
