@@ -649,83 +649,7 @@ The architecture covers:
 
 ---
 
-## **4. Solution Analysis**
-
-### **4.1. Solution Architecture**
-
-The solution follows a **layered, event-driven microservices model**, distributed across cloud-managed services:
-
-**Frontend Layer**
-
-* **Next.js + TailwindCSS**: Web UI hosted on AWS Amplify or CloudFront (static hosting).
-* Communicates with the backend via **AWS API Gateway** (HTTPS, JWT authentication).
-
-**Backend Layer (Microservices)**
-
-* **Authentication & Identity Service (Go + Gin)**
-
-  * Manages citizen registration, login, and token management.
-  * Uses PostgreSQL and Redis for persistence and caching.
-
-* **Document Management Service (Go + Gin)**
-
-  * Handles document upload, listing, metadata, and deletion.
-  * Stores binary data in **MinIO/S3**, metadata in PostgreSQL.
-  * Computes SHA-256 hashes for integrity validation.
-
-* **External Connectivity Service (TypeScript + Elysia)**
-
-  * Mediates secure communication with **MinTIC Central Registry** and **Authentication Entity**.
-  * Uses RabbitMQ for asynchronous operations and retries.
-
-**Integration & Messaging Layer**
-
-* **RabbitMQ (Amazon MQ):** Enables event-based communication between services, improving decoupling and resilience.
-
-**Storage Layer**
-
-* **PostgreSQL (AWS RDS):** Stores users, metadata, and audit logs.
-* **Redis:** Temporary session and token cache.
-* **S3/MinIO:** Binary document storage with pre-signed URL access.
-
-**Observability Layer**
-
-* **Prometheus + Grafana + Alertmanager:** Metrics collection, visualization, and alerting.
-
----
-
-### **4.2. Solutions Comparative Analysis**
-
-| **Criteria**               | **Monolithic Architecture**            | **Microservices Architecture (Chosen)**         |
-| -------------------------- | -------------------------------------- | ----------------------------------------------- |
-| **Scalability**            | Limited (entire app scales)            | High (per-service autoscaling)                  |
-| **Fault Isolation**        | Single point of failure                | Isolated failures (service-level)               |
-| **Deployment**             | Slower (redeploy all)                  | Faster (independent CI/CD per service)          |
-| **Technology Flexibility** | Single stack                           | Polyglot (Go, TypeScript, etc.)                 |
-| **Maintenance**            | Easier for small scope                 | Requires strong DevOps discipline               |
-| **Performance**            | Lower network latency (internal calls) | Slight overhead due to inter-service REST calls |
-| **Cost**                   | Lower for small scale                  | More efficient at large scale (auto-scaling)    |
-| **Resilience**             | Limited recovery options               | Enhanced via retries and message queues         |
-
-**Rationale:**
-Microservices offer **modularity, resilience, and cloud scalability** — essential for a national-level service like *Carpeta Ciudadana*. Despite higher DevOps complexity, the long-term benefits in reliability and scaling outweigh the initial setup cost.
-
----
-
-### **4.3. Rationale**
-
-The cloud-based microservices architecture was chosen because it:
-
-* Supports **independent scaling** of authentication, document management, and integration workloads.
-* Ensures **fault tolerance** and **high availability** via AWS-managed services and multi-zone deployment.
-* Enables **secure interoperability** with external government systems through isolated connectivity services.
-* Facilitates **continuous delivery and monitoring**, aligned with DevOps practices.
-* Provides **future extensibility** to incorporate additional citizen services or new validation entities without impacting core modules.
-
-This architecture balances **compliance**, **performance**, **security**, and **scalability** — aligning perfectly with the operational needs and NFRs defined in the use cases.
-
----
-## **4.1. Architectural Decision (AD)**
+# **5.1. Architectural Decision (AD)**
 
 The _Carpeta Ciudadana_ system adopts a **cloud-native microservices architecture**, deployed on **AWS**, using a combination of **containerized services**, **event-driven communication**, and **managed cloud storage** solutions.  
 The main architectural decision is to **decompose the platform into independently deployable services** — Authentication, Document Management, and External Connectivity — that interact through REST APIs and an event bus (RabbitMQ).
@@ -734,7 +658,7 @@ This decision enables **scalability, resilience, and modularity**, while leverag
 
 ---
 
-## **4.2. Impacts and Implications**
+# **5.2. Impacts and Implications**
 
 |**Aspect**|**Implication**|
 |---|---|
@@ -749,117 +673,83 @@ This decision enables **scalability, resilience, and modularity**, while leverag
 
 ---
 
-## **4.3. Problem & Constraints**
+# **5.3. Problem & Constraints**
 
-### **4.3.1. Problem**
+## **5.3.1. Problem**
 
 The system must provide a **secure, scalable, and reliable** citizen-facing platform for document management and authentication, capable of handling millions of users while ensuring data integrity, national uniqueness, and high availability.
 
-### **4.3.2. Context**
+## **5.3.2. Context**
 
 The platform is a **cloud-hosted government service** that integrates with national systems (Central Registry and Authentication Entity). It must comply with **security standards**, support **24/7 availability**, and integrate multiple **data storage** and **external services**.
 
-### **4.3.3. Scope**
+## **5.3.3. Scope**
 
 The architecture covers:
 
 - User registration and authentication.
-    
 - Document upload, view, delete, and authentication.
-    
 - Integration with external entities (MinTIC, Authentication Service).
-    
 - Monitoring, auditing, and alerting mechanisms.
-    
 - Scalable and resilient deployment in the cloud.
-    
 
-### **4.3.4. Constraints**
+## **5.3.4. Constraints**
 
 - **Security Compliance:** Must follow government data protection and identity verification standards (e.g., MinTIC, ISO 27001).
-    
 - **Integration:** Must interoperate with legacy external systems using REST APIs.
-    
 - **Performance:** < 2 seconds response time for main flows; < 10 seconds for authentication.
-    
 - **Availability:** Minimum 99.9% uptime.
-    
 - **Storage Limits:** Object storage for documents (up to X MB per file) and metadata stored relationally.
-    
 - **Budget:** Must optimize cloud resource use to control operational costs.
-    
 
-### **4.3.5. Assumptions**
+## **5.3.5. Assumptions**
 
 - AWS infrastructure available with IAM, S3, RDS (PostgreSQL), and RabbitMQ (Amazon MQ).
-    
 - External entities provide stable APIs with authentication and retry support.
-    
 - Citizens use modern browsers with JavaScript enabled.
-    
 - CI/CD and infrastructure as code (IaC) are established for deployments.
-    
 
 ---
 
-## **4.4. Solution Analysis**
+# **5.4. Solution Analysis**
 
-### **4.4.1. Solution Architecture**
+## **5.4.1. Solution Architecture**
 
 The solution follows a **layered, event-driven microservices model**, distributed across cloud-managed services:
 
 **Frontend Layer**
-
 - **Next.js + TailwindCSS**: Web UI hosted on AWS Amplify or CloudFront (static hosting).
-    
 - Communicates with the backend via **AWS API Gateway** (HTTPS, JWT authentication).
-    
 
 **Backend Layer (Microservices)**
 
 - **Authentication & Identity Service (Go + Gin)**
-    
     - Manages citizen registration, login, and token management.
-        
     - Uses PostgreSQL and Redis for persistence and caching.
-        
+
 - **Document Management Service (Go + Gin)**
-    
     - Handles document upload, listing, metadata, and deletion.
-        
     - Stores binary data in **MinIO/S3**, metadata in PostgreSQL.
-        
     - Computes SHA-256 hashes for integrity validation.
-        
+
 - **External Connectivity Service (TypeScript + Elysia)**
-    
     - Mediates secure communication with **MinTIC Central Registry** and **Authentication Entity**.
-        
     - Uses RabbitMQ for asynchronous operations and retries.
-        
 
 **Integration & Messaging Layer**
-
 - **RabbitMQ (Amazon MQ):** Enables event-based communication between services, improving decoupling and resilience.
-    
 
 **Storage Layer**
-
 - **PostgreSQL (AWS RDS):** Stores users, metadata, and audit logs.
-    
 - **Redis:** Temporary session and token cache.
-    
 - **S3/MinIO:** Binary document storage with pre-signed URL access.
-    
 
 **Observability Layer**
-
 - **Prometheus + Grafana + Alertmanager:** Metrics collection, visualization, and alerting.
-    
 
 ---
 
-### **4.4.2. Solutions Comparative Analysis**
+## **5.4.2. Solutions Comparative Analysis**
 
 |**Criteria**|**Monolithic Architecture**|**Microservices Architecture (Chosen)**|
 |---|---|---|
@@ -877,19 +767,13 @@ Microservices offer **modularity, resilience, and cloud scalability** — essent
 
 ---
 
-### **4.4.3. Rationale**
+## **5.4.3. Rationale**
 
 The cloud-based microservices architecture was chosen because it:
 
 - Supports **independent scaling** of authentication, document management, and integration workloads.
-    
 - Ensures **fault tolerance** and **high availability** via AWS-managed services and multi-zone deployment.
-    
 - Enables **secure interoperability** with external government systems through isolated connectivity services.
-    
 - Facilitates **continuous delivery and monitoring**, aligned with DevOps practices.
-    
 - Provides **future extensibility** to incorporate additional citizen services or new validation entities without impacting core modules.
     
-
-This architecture balances **compliance**, **performance**, **security**, and **scalability** — aligning perfectly with the operational needs and NFRs defined in the use cases.
