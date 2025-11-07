@@ -647,9 +647,129 @@ The architecture covers:
 * Citizens use modern browsers with JavaScript enabled.
 * CI/CD and infrastructure as code (IaC) are established for deployments.
 
+
+
+# 4. Deployment Diagram
+
+This section describes the architecture and deployment design for the system, detailing how each component interacts across AWS services and Kubernetes environments.
+
+<img width="3491" height="3131" alt="DIAGRAMA DE DESPLIEGUE FINAL drawio" src="https://github.com/user-attachments/assets/938a7b28-86f1-4a60-9b7d-b63557a6a112" />
+
+
+
+## 4.1 Client Interaction Layer
+
+The architecture starts with the **Client Browser**, which represents the end user accessing the application through their preferred web browser via the internet.  
+The client communicates with the **Elastic IP** associated with the **Frontend EC2 Instance**, which acts as the entry point of the system.
+
+Inside the EC2 instance, **Nginx** operates as a reverse proxy and load balancer, distributing incoming HTTP/HTTPS requests using the **Least Connections** method across two containerized frontend services.  
+These containers handle client requests and forward API calls through the **API Gateway**.
+
 ---
 
-# **5.1. Architectural Decision (AD)**
+## 4.2 API Gateway and Routing
+
+The **API Gateway** manages traffic to three primary backend routes:
+
+- `/api/docs/*` — Handles document-related operations.  
+- `/api/auth/*` — Manages authentication and user identity.  
+- `/api/connectivity/*` — Manages integration and communication with external systems.
+
+All these routes connect to services running within a **Private Subnet** inside an **Amazon EKS Cluster**, ensuring secure internal communication isolated from the public network.
+
+---
+
+## 4.3 Kubernetes and Microservices Architecture
+
+Within the **EKS Cluster**, each microservice runs in its own **namespace**, maintaining isolation and modularity.  
+Each namespace contains the following components:
+
+1. **Service Account** – Defines access control within the namespace.  
+2. **Deployment** – Handles replica management and rolling updates.  
+3. **Service** – Exposes internal endpoints to other cluster components.  
+4. **Pod** – The actual running instance of the application.  
+5. **Service Monitor** – Provides metrics for Prometheus monitoring.  
+6. **Ingress Resource** – Detected by the AWS Load Balancer Controller to automatically provision an **Application Load Balancer (ALB)**.  
+7. **HPA (Horizontal Pod Autoscaler)** – Scales pods dynamically based on performance metrics.  
+8. **External Secrets** – Connects to a central namespace for secret retrieval from **AWS Secrets Manager**.  
+9. **Secrets** – Locally stored Kubernetes secrets used by pods at runtime.
+
+Each microservice follows this structure independently, allowing for seamless scaling, deployment, and management.
+
+---
+
+## 4.4 Microservice-Specific Dependencies
+
+### **Documents Service**
+- **RabbitMQ:** Handles event-based messaging for document authentication.  
+- **DynamoDB:** Stores document metadata and queue message logs to ensure idempotency.  
+- **Amazon S3:** Stores binary document files (uploads).  
+
+### **Authentication Service**
+- **Amazon RDS:** Stores user credentials and account information.  
+- **ElastiCache (Redis):** Caches tokens and sessions for fast access.  
+- **RabbitMQ:** Handles event-driven communications such as registration confirmations.
+
+Each service has an associated **IAM Role**, defining precise permissions for accessing AWS resources according to the principle of least privilege.
+
+---
+
+## 4.5 Kubernetes System and Monitoring Namespaces
+
+Apart from the service namespaces, the cluster contains system-level namespaces:
+
+### **kube-system**
+- Manages Kubernetes system components and controllers, such as the **AWS Load Balancer Controller**, which identifies ingress resources and creates ALBs automatically.
+
+### **monitoring**
+- Hosts **Prometheus**, **Grafana**, and **Alertmanager**.  
+  - **Prometheus:** Collects and stores application and system metrics.  
+  - **Alertmanager:** Sends alerts based on Prometheus rules.  
+  - **Grafana:** Visualizes all metrics and alerts via dashboards.
+
+Grafana’s **Application Load Balancer** is deployed in a **Public Subnet**, allowing external access directly over the internet.  
+Additionally, **Prometheus** uses an **EBS Volume** for persistent storage of logs and metrics data.
+
+---
+
+## 4.6 Observability and Logging
+
+**Amazon CloudWatch** is used for central log aggregation and monitoring across the system, collecting:
+
+- Application logs from EKS pods.  
+- RabbitMQ event logs.  
+- Infrastructure metrics from EC2 instances and AWS services.
+
+This setup ensures complete observability, enabling performance tracking and easier debugging across all layers of the system.
+
+---
+
+## 4.7 Security and Secrets Management
+
+Every microservice, as well as the frontend, uses its own **AWS Secrets Manager** to securely manage credentials and sensitive configuration data.  
+The **External Secrets** operator retrieves and syncs these secrets into each Kubernetes namespace, ensuring that pods always have access to up-to-date and securely managed secrets.
+
+---
+
+## 4.8 Summary
+
+This deployment architecture represents a **cloud-native, microservices-based system** deployed on **AWS**, emphasizing scalability, modularity, and observability. It consists of:
+
+- A **Frontend Layer** on EC2 with Nginx handling client traffic.  
+- An **EKS Cluster** hosting microservices, each isolated by namespace.  
+- **AWS Services** (S3, RDS, DynamoDB, RabbitMQ, Secrets Manager, etc.) providing storage, messaging, and security layers.  
+- **Monitoring Tools** (Prometheus, Grafana, Alertmanager) ensuring visibility and operational insight.  
+- **CloudWatch and IAM** for centralized logging and fine-grained access control.
+
+This design guarantees **high availability**, **secure isolation**, **dynamic scalability**, and **comprehensive observability**, providing a robust foundation for cloud-native deployment on AWS.
+
+
+
+
+
+---
+
+# **5 Architectural Decision (AD)**
 
 The _Carpeta Ciudadana_ system adopts a **cloud-native microservices architecture**, deployed on **AWS**, using a combination of **containerized services**, **event-driven communication**, and **managed cloud storage** solutions.  
 The main architectural decision is to **decompose the platform into independently deployable services** — Authentication, Document Management, and External Connectivity — that interact through REST APIs and an event bus (RabbitMQ).
