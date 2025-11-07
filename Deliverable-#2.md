@@ -700,12 +700,12 @@ Each microservice follows this structure independently, allowing for seamless sc
 
 ## 4.4 Microservice-Specific Dependencies
 
-### **Documents Service**
+### 4.4.1. **Documents Service**
 - **RabbitMQ:** Handles event-based messaging for document authentication.  
 - **DynamoDB:** Stores document metadata and queue message logs to ensure idempotency.  
 - **Amazon S3:** Stores binary document files (uploads).  
 
-### **Authentication Service**
+### 4.4.2. **Authentication Service**
 - **Amazon RDS:** Stores user credentials and account information.  
 - **ElastiCache (Redis):** Caches tokens and sessions for fast access.  
 - **RabbitMQ:** Handles event-driven communications such as registration confirmations.
@@ -718,10 +718,10 @@ Each service has an associated **IAM Role**, defining precise permissions for ac
 
 Apart from the service namespaces, the cluster contains system-level namespaces:
 
-### **kube-system**
+### 4.5.1. **kube-system**
 - Manages Kubernetes system components and controllers, such as the **AWS Load Balancer Controller**, which identifies ingress resources and creates ALBs automatically.
 
-### **monitoring**
+### 4.5.2. **monitoring**
 - Hosts **Prometheus**, **Grafana**, and **Alertmanager**.  
   - **Prometheus:** Collects and stores application and system metrics.  
   - **Alertmanager:** Sends alerts based on Prometheus rules.  
