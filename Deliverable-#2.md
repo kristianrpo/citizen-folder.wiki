@@ -675,15 +675,15 @@ This decision enables **scalability, resilience, and modularity**, while leverag
 
 # **5.3. Problem & Constraints**
 
-## **5.3.1. Problem**
+### **5.3.1. Problem**
 
 The system must provide a **secure, scalable, and reliable** citizen-facing platform for document management and authentication, capable of handling millions of users while ensuring data integrity, national uniqueness, and high availability.
 
-## **5.3.2. Context**
+### **5.3.2. Context**
 
 The platform is a **cloud-hosted government service** that integrates with national systems (Central Registry and Authentication Entity). It must comply with **security standards**, support **24/7 availability**, and integrate multiple **data storage** and **external services**.
 
-## **5.3.3. Scope**
+### **5.3.3. Scope**
 
 The architecture covers:
 
@@ -693,7 +693,7 @@ The architecture covers:
 - Monitoring, auditing, and alerting mechanisms.
 - Scalable and resilient deployment in the cloud.
 
-## **5.3.4. Constraints**
+### **5.3.4. Constraints**
 
 - **Security Compliance:** Must follow government data protection and identity verification standards (e.g., MinTIC, ISO 27001).
 - **Integration:** Must interoperate with legacy external systems using REST APIs.
@@ -702,7 +702,7 @@ The architecture covers:
 - **Storage Limits:** Object storage for documents (up to X MB per file) and metadata stored relationally.
 - **Budget:** Must optimize cloud resource use to control operational costs.
 
-## **5.3.5. Assumptions**
+### **5.3.5. Assumptions**
 
 - AWS infrastructure available with IAM, S3, RDS (PostgreSQL), and RabbitMQ (Amazon MQ).
 - External entities provide stable APIs with authentication and retry support.
@@ -711,9 +711,9 @@ The architecture covers:
 
 ---
 
-# **5.4. Solution Analysis**
+## **5.4. Solution Analysis**
 
-## **5.4.1. Solution Architecture**
+### **5.4.1. Solution Architecture**
 
 The solution follows a **layered, event-driven microservices model**, distributed across cloud-managed services:
 
@@ -749,7 +749,7 @@ The solution follows a **layered, event-driven microservices model**, distribute
 
 ---
 
-## **5.4.2. Solutions Comparative Analysis**
+### **5.4.2. Solutions Comparative Analysis**
 
 |**Criteria**|**Monolithic Architecture**|**Microservices Architecture (Chosen)**|
 |---|---|---|
@@ -767,7 +767,7 @@ Microservices offer **modularity, resilience, and cloud scalability** — essent
 
 ---
 
-## **5.4.3. Rationale**
+### **5.4.3. Rationale**
 
 The cloud-based microservices architecture was chosen because it:
 
