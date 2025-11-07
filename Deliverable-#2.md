@@ -896,4 +896,236 @@ The cloud-based microservices architecture was chosen because it:
 - Enables **secure interoperability** with external government systems through isolated connectivity services.
 - Facilitates **continuous delivery and monitoring**, aligned with DevOps practices.
 - Provides **future extensibility** to incorporate additional citizen services or new validation entities without impacting core modules.
-    
+
+---
+
+
+# **6. Rationale for the Selection of Technologies**
+
+The technology stack for _Carpeta Ciudadana_ was selected based on **scalability, maintainability, interoperability, and compliance** with public-sector standards for cloud-based systems.  
+The following table and explanations detail the reasoning behind each major technological decision in the architecture.
+
+---
+
+## **6.1. Frontend Layer**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**Next.js (React Framework)**|Provides a **hybrid rendering model** (SSR + SSG) that optimizes both performance and SEO. Its tight integration with React allows for a modular component system, while server-side rendering improves first-load times and accessibility—critical for a public service.|
+|**TypeScript**|Enables **static typing** and improved developer productivity, reducing runtime errors and ensuring maintainability across a long-term government-grade project.|
+|**TailwindCSS**|Provides **utility-first styling** that accelerates UI development while maintaining design consistency and accessibility compliance (WCAG). It also integrates smoothly with Next.js.|
+
+---
+
+## **6.2. API Gateway & Communication Layer**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**AWS API Gateway**|Provides a **fully managed entry point** for API requests, with built-in security (rate limiting, authentication, logging), and integration with **AWS Lambda** or containerized backends. Its scalability and native monitoring support fit government-grade availability requirements.|
+|**TLS 1.3**|Ensures **secure data transmission** across all channels, enforcing encryption and protecting citizen data from interception.|
+|**JWT (JSON Web Tokens)**|Provides **stateless, interoperable authentication**, suitable for distributed systems and easy to verify across services. It integrates with both Go and TypeScript microservices.|
+
+---
+
+## **6.3. Backend Services**
+
+|**Service**|**Technology Stack**|**Rationale**|
+|---|---|---|
+|**Authentication & Identity Service**|**Go (Gin Framework)**|Go provides high concurrency and low memory usage, ideal for authentication workloads. Gin offers a minimal yet performant HTTP framework. It ensures fast startup and predictable performance under heavy load.|
+|**Documents Management Service**|**Go (Gin Framework)**|Unified backend language and framework reduce operational complexity. Go’s native concurrency model supports efficient file handling and background tasks (hashing, uploads).|
+|**External Connectivity Service**|**TypeScript (Bun + Elysia)**|TypeScript allows dynamic integration with diverse external APIs, and Bun’s runtime offers lightweight, high-performance execution for I/O-heavy network tasks. The Elysia framework simplifies service definition while maintaining strong typing.|
+
+---
+
+## **6.4. Messaging & Event-Driven Architecture**
+
+| **Technology**    | **Rationale**                                                                                                                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RabbitMQ**      | Enables **asynchronous, reliable message delivery** between microservices, reducing coupling and ensuring resilience against partial failures. Supports **publish/subscribe** and **queue-based patterns** for high scalability and backpressure handling. |
+| **Domain Events** | Encapsulates business changes (e.g., _“DocumentAuthenticated”_, _“UserRegistered”_), promoting observability and flexibility for future integrations or analytics.                                                                                         |
+
+---
+
+## **6.5. Persistence and Storage Layer**
+
+|**Component**|**Technology**|**Rationale**|
+|---|---|---|
+|**Relational Data (Users, Metadata)**|**PostgreSQL**|ACID compliance, strong relational modeling, and support for JSONB for hybrid data needs. Open-source, mature, and compatible with AWS RDS.|
+|**Caching / Session Store**|**Redis**|Provides in-memory caching for JWT sessions, token blacklists, and API rate-limiting. Reduces DB load and improves latency.|
+|**Document Metadata (Flexible Schema)**|**DynamoDB**|Handles dynamic metadata and audit logs at scale. Ideal for storing records where query patterns are key-value and event-driven.|
+|**Binary Object Storage**|**MinIO / AWS S3**|Offers **S3-compatible object storage**, secure, durable, and cost-effective. MinIO supports on-prem or hybrid setups; AWS S3 provides cloud-native durability (11 9’s) and pre-signed URLs for secure access.|
+
+---
+
+## **6.6. Observability and Monitoring**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**Prometheus**|Provides **metrics collection** for all containerized services, allowing time-series monitoring and threshold-based alerts.|
+|**Grafana**|Visualizes system health and performance dashboards in real time. Enables operational awareness for DevOps teams.|
+|**Alertmanager**|Automates alert routing and escalation, ensuring quick response to failures or anomalies. Integrated with Prometheus and Slack/email notifications.|
+
+---
+
+## **6.7. Deployment & DevOps**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**Docker**|Standardizes deployment through containerization, ensuring environment parity across development, staging, and production.|
+|**AWS ECS / EKS (Kubernetes)**|Manages containers at scale, supporting auto-scaling, rolling updates, and self-healing clusters. Chosen for its maturity and native AWS integration.|
+|**GitHub Actions + AWS CodePipeline**|Implements **CI/CD automation**, ensuring consistent builds, testing, and deployments with rollback capabilities.|
+|**Infrastructure as Code (IaC)**|Enables repeatable and auditable infrastructure provisioning (e.g., Terraform or AWS CDK). Ensures compliance and simplifies scaling.|
+
+---
+
+## **6.8. Security and Compliance**
+
+|**Aspect**|**Rationale**|
+|---|---|
+|**IAM Roles and Policies**|Each service operates with least privilege. Fine-grained permissions enforce separation of concerns.|
+|**Hashing Algorithms (bcrypt / SHA-256)**|Used for password protection and document integrity verification. Meets national security standards.|
+|**TLS Everywhere + HTTPS-only**|All external and internal communication channels are encrypted.|
+|**Auditing and Logging**|Centralized logs and audit trails are maintained for every user action and system event, supporting regulatory compliance and traceability.|
+
+---
+
+## **6.9. Cloud-Native Rationale**
+
+The selected technologies collectively enable **cloud-native, elastic deployment**:
+
+- Stateless microservices with independent scaling policies.
+- Decoupled communication via RabbitMQ and REST APIs.
+- Managed cloud persistence (PostgreSQL, S3/DynamoDB) for data durability.
+- Infrastructure designed for **multi-AZ resilience** and **auto-recovery**.
+- Observability and alerting integrated from the start.
+
+These decisions align with **AWS Well-Architected Framework pillars** (Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization).
+
+---
+
+## **6.10. Summary Table of Rationale by Requirement Alignment**
+
+| **System Requirement** | **Chosen Technology**           | **Justification**                                                         |
+| ---------------------- | ------------------------------- | ------------------------------------------------------------------------- |
+| **Scalability**        | Go (Gin), Bun, RabbitMQ, EKS    | Concurrent processing, event-driven scaling, and container orchestration. |
+| **Resilience**         | RabbitMQ, Multi-AZ Databases    | Fault isolation and retry-based workflows.                                |
+| **Security**           | JWT, bcrypt, TLS, IAM           | End-to-end protection and fine-grained access control.                    |
+| **Availability**       | AWS ECS/EKS + S3 + Redis        | Cloud-native redundancy and caching.                                      |
+| **Performance**        | Go, Redis, Prometheus           | Low-latency services and real-time metrics.                               |
+| **Maintainability**    | TypeScript, Next.js, Docker     | Modular codebases, typed contracts, container parity.                     |
+| **Compliance**         | PostgreSQL (RDS), S3 encryption | Adheres to government data and storage standards.                         |
+
+# **6. Rationale for the Selection of Technologies**
+
+The technology stack for _Carpeta Ciudadana_ was selected based on **scalability, maintainability, interoperability, and compliance** with public-sector standards for cloud-based systems.  
+The following table and explanations detail the reasoning behind each major technological decision in the architecture.
+
+---
+
+## **6.1. Frontend Layer**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**Next.js (React Framework)**|Provides a **hybrid rendering model** (SSR + SSG) that optimizes both performance and SEO. Its tight integration with React allows for a modular component system, while server-side rendering improves first-load times and accessibility—critical for a public service.|
+|**TypeScript**|Enables **static typing** and improved developer productivity, reducing runtime errors and ensuring maintainability across a long-term government-grade project.|
+|**TailwindCSS**|Provides **utility-first styling** that accelerates UI development while maintaining design consistency and accessibility compliance (WCAG). It also integrates smoothly with Next.js.|
+
+---
+
+## **6.2. API Gateway & Communication Layer**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**AWS API Gateway**|Provides a **fully managed entry point** for API requests, with built-in security (rate limiting, authentication, logging), and integration with **AWS Lambda** or containerized backends. Its scalability and native monitoring support fit government-grade availability requirements.|
+|**TLS 1.3**|Ensures **secure data transmission** across all channels, enforcing encryption and protecting citizen data from interception.|
+|**JWT (JSON Web Tokens)**|Provides **stateless, interoperable authentication**, suitable for distributed systems and easy to verify across services. It integrates with both Go and TypeScript microservices.|
+
+---
+
+## **6.3. Backend Services**
+
+|**Service**|**Technology Stack**|**Rationale**|
+|---|---|---|
+|**Authentication & Identity Service**|**Go (Gin Framework)**|Go provides high concurrency and low memory usage, ideal for authentication workloads. Gin offers a minimal yet performant HTTP framework. It ensures fast startup and predictable performance under heavy load.|
+|**Documents Management Service**|**Go (Gin Framework)**|Unified backend language and framework reduce operational complexity. Go’s native concurrency model supports efficient file handling and background tasks (hashing, uploads).|
+|**External Connectivity Service**|**TypeScript (Bun + Elysia)**|TypeScript allows dynamic integration with diverse external APIs, and Bun’s runtime offers lightweight, high-performance execution for I/O-heavy network tasks. The Elysia framework simplifies service definition while maintaining strong typing.|
+
+---
+
+## **6.4. Messaging & Event-Driven Architecture**
+
+| **Technology**    | **Rationale**                                                                                                                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RabbitMQ**      | Enables **asynchronous, reliable message delivery** between microservices, reducing coupling and ensuring resilience against partial failures. Supports **publish/subscribe** and **queue-based patterns** for high scalability and backpressure handling. |
+| **Domain Events** | Encapsulates business changes (e.g., _“DocumentAuthenticated”_, _“UserRegistered”_), promoting observability and flexibility for future integrations or analytics.                                                                                         |
+
+---
+
+## **6.5. Persistence and Storage Layer**
+
+|**Component**|**Technology**|**Rationale**|
+|---|---|---|
+|**Relational Data (Users, Metadata)**|**PostgreSQL**|ACID compliance, strong relational modeling, and support for JSONB for hybrid data needs. Open-source, mature, and compatible with AWS RDS.|
+|**Caching / Session Store**|**Redis**|Provides in-memory caching for JWT sessions, token blacklists, and API rate-limiting. Reduces DB load and improves latency.|
+|**Document Metadata (Flexible Schema)**|**DynamoDB**|Handles dynamic metadata and audit logs at scale. Ideal for storing records where query patterns are key-value and event-driven.|
+|**Binary Object Storage**|**MinIO / AWS S3**|Offers **S3-compatible object storage**, secure, durable, and cost-effective. MinIO supports on-prem or hybrid setups; AWS S3 provides cloud-native durability (11 9’s) and pre-signed URLs for secure access.|
+
+---
+
+## **6.6. Observability and Monitoring**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**Prometheus**|Provides **metrics collection** for all containerized services, allowing time-series monitoring and threshold-based alerts.|
+|**Grafana**|Visualizes system health and performance dashboards in real time. Enables operational awareness for DevOps teams.|
+|**Alertmanager**|Automates alert routing and escalation, ensuring quick response to failures or anomalies. Integrated with Prometheus and Slack/email notifications.|
+
+---
+
+## **6.7. Deployment & DevOps**
+
+|**Technology**|**Rationale**|
+|---|---|
+|**Docker**|Standardizes deployment through containerization, ensuring environment parity across development, staging, and production.|
+|**AWS ECS / EKS (Kubernetes)**|Manages containers at scale, supporting auto-scaling, rolling updates, and self-healing clusters. Chosen for its maturity and native AWS integration.|
+|**GitHub Actions + AWS CodePipeline**|Implements **CI/CD automation**, ensuring consistent builds, testing, and deployments with rollback capabilities.|
+|**Infrastructure as Code (IaC)**|Enables repeatable and auditable infrastructure provisioning (e.g., Terraform or AWS CDK). Ensures compliance and simplifies scaling.|
+
+---
+
+## **6.8. Security and Compliance**
+
+|**Aspect**|**Rationale**|
+|---|---|
+|**IAM Roles and Policies**|Each service operates with least privilege. Fine-grained permissions enforce separation of concerns.|
+|**Hashing Algorithms (bcrypt / SHA-256)**|Used for password protection and document integrity verification. Meets national security standards.|
+|**TLS Everywhere + HTTPS-only**|All external and internal communication channels are encrypted.|
+|**Auditing and Logging**|Centralized logs and audit trails are maintained for every user action and system event, supporting regulatory compliance and traceability.|
+
+---
+
+## **6.9. Cloud-Native Rationale**
+
+The selected technologies collectively enable **cloud-native, elastic deployment**:
+
+- Stateless microservices with independent scaling policies.
+- Decoupled communication via RabbitMQ and REST APIs.
+- Managed cloud persistence (PostgreSQL, S3/DynamoDB) for data durability.
+- Infrastructure designed for **multi-AZ resilience** and **auto-recovery**.
+- Observability and alerting integrated from the start.
+
+These decisions align with **AWS Well-Architected Framework pillars** (Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization).
+
+---
+
+## **6.10. Summary Table of Rationale by Requirement Alignment**
+
+| **System Requirement** | **Chosen Technology**           | **Justification**                                                         |
+| ---------------------- | ------------------------------- | ------------------------------------------------------------------------- |
+| **Scalability**        | Go (Gin), Bun, RabbitMQ, EKS    | Concurrent processing, event-driven scaling, and container orchestration. |
+| **Resilience**         | RabbitMQ, Multi-AZ Databases    | Fault isolation and retry-based workflows.                                |
+| **Security**           | JWT, bcrypt, TLS, IAM           | End-to-end protection and fine-grained access control.                    |
+| **Availability**       | AWS ECS/EKS + S3 + Redis        | Cloud-native redundancy and caching.                                      |
+| **Performance**        | Go, Redis, Prometheus           | Low-latency services and real-time metrics.                               |
+| **Maintainability**    | TypeScript, Next.js, Docker     | Modular codebases, typed contracts, container parity.                     |
+| **Compliance**         | PostgreSQL (RDS), S3 encryption | Adheres to government data and storage standards.                         |
