@@ -908,7 +908,7 @@ The following table and explanations detail the reasoning behind each major tech
 |---|---|---|
 |**Authentication & Identity Service**|**Go (Gin Framework)**|Go provides high concurrency and low memory usage, ideal for authentication workloads. Gin offers a minimal yet performant HTTP framework. It ensures fast startup and predictable performance under heavy load.|
 |**Documents Management Service**|**Go (Gin Framework)**|Unified backend language and framework reduce operational complexity. Go’s native concurrency model supports efficient file handling and background tasks (hashing, uploads).|
-|**External Connectivity Service**|**Python (Django + Django REST Framework)**|Django REST Framework (DRF) provides a robust and scalable foundation for building RESTful APIs, offering built-in authentication, serialization, and validation. Its integration with Django’s ORM enables seamless interaction with databases, while its modular architecture supports clean integration with external registries and third-party authentication services.|
+|**External Connectivity Service**|**Python (Django + Django REST Framework)**|Django REST Framework (DRF) provides a robust and scalable foundation for building RESTful APIs, offering serialization and validation. Its integration with Django’s ORM enables seamless interaction with databases, while its modular architecture supports clean integration with external registries and third-party authentication services.|
 
 ---
 
