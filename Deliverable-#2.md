@@ -534,9 +534,7 @@ It identifies the logical layers and components that define the core functionali
 
 This logical view emphasizes **dependencies, data flow, and collaboration** among the main subsystems, providing a high-level understanding of the software structure before mapping it to specific technologies or deployments.
 
-![diagrama de componentes logico (1)](https://github.com/user-attachments/assets/a27c580e-1e5b-4139-b353-d9ff9426e5e1)
-
-
+![diagrama de componentes logico (1)](https://github.com/user-attachments/assets/d7c31f88-a1c0-499e-a8be-bc5355401246)
 
 
 ## 2.2 Technical Component Diagram
