@@ -653,7 +653,7 @@ The architecture covers:
 
 This section describes the architecture and deployment design for the system, detailing how each component interacts across AWS services and Kubernetes environments.
 
-![Deployment diagram](https://github.com/user-attachments/assets/938a7b28-86f1-4a60-9b7d-b63557a6a112)
+![Deployment diagram](https://github.com/user-attachments/assets/3872ff2d-d826-4973-9e59-102a35e38d9f)
 
 [Click here to detail diagram with diagram.io](https://drive.google.com/file/d/1qrlqfra3h_OQKhyo6_En_gJQMl7X0Jdw/view?usp=sharing)
 
@@ -673,9 +673,10 @@ The **API Gateway** manages traffic to three primary backend routes:
 
 - `/api/docs/*` — Handles document-related operations.  
 - `/api/auth/*` — Manages authentication and user identity.  
-- `/api/connectivity/*` — Manages integration and communication with external systems.
 
 All these routes connect to services running within a **Private Subnet** inside an **Amazon EKS Cluster**, ensuring secure internal communication isolated from the public network.
+
+Related to connectivity microservice, it's used only for internal communication.
 
 ---
 
