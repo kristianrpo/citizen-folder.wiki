@@ -757,7 +757,7 @@ This decision enables **scalability, resilience, and modularity**, while leverag
 
 |**Aspect**|**Implication**|
 |---|---|
-|**Technology Stack**|Requires integration of multiple technologies: Go (Gin), TypeScript (Bun/Elysia), Next.js, PostgreSQL, Redis, RabbitMQ, MinIO/S3, Prometheus, and Grafana.|
+|**Technology Stack**|Requires integration of multiple technologies: Go (Gin), Python (Django + Django REST Framework), Next.js, PostgreSQL, Redis, RabbitMQ, MinIO/S3, Prometheus, and Grafana.|
 |**Deployment Model**|Microservices deployed as **Docker containers** managed via **ECS** or **Kubernetes (EKS)**. Each service has its own lifecycle, scaling policy, and CI/CD pipeline.|
 |**Scalability**|Horizontal scaling supported per service; asynchronous events allow elasticity in high-load scenarios (e.g., massive document uploads).|
 |**Cost**|Modular deployment enables cost optimization (scale down idle services). However, multi-service monitoring, data storage (S3), and network usage may increase costs.|
@@ -908,7 +908,7 @@ The following table and explanations detail the reasoning behind each major tech
 |---|---|---|
 |**Authentication & Identity Service**|**Go (Gin Framework)**|Go provides high concurrency and low memory usage, ideal for authentication workloads. Gin offers a minimal yet performant HTTP framework. It ensures fast startup and predictable performance under heavy load.|
 |**Documents Management Service**|**Go (Gin Framework)**|Unified backend language and framework reduce operational complexity. Go’s native concurrency model supports efficient file handling and background tasks (hashing, uploads).|
-|**External Connectivity Service**|**TypeScript (Bun + Elysia)**|TypeScript allows dynamic integration with diverse external APIs, and Bun’s runtime offers lightweight, high-performance execution for I/O-heavy network tasks. The Elysia framework simplifies service definition while maintaining strong typing.|
+|**External Connectivity Service**|**Python (Django + Django REST Framework)**|Django REST Framework (DRF) provides a robust and scalable foundation for building RESTful APIs, offering built-in authentication, serialization, and validation. Its integration with Django’s ORM enables seamless interaction with databases, while its modular architecture supports clean integration with external registries and third-party authentication services.|
 
 ---
 
@@ -982,7 +982,7 @@ These decisions align with **AWS Well-Architected Framework pillars** (Operation
 
 | **System Requirement** | **Chosen Technology**           | **Justification**                                                         |
 | ---------------------- | ------------------------------- | ------------------------------------------------------------------------- |
-| **Scalability**        | Go (Gin), Bun, RabbitMQ, EKS    | Concurrent processing, event-driven scaling, and container orchestration. |
+| **Scalability**        | Go (Gin), Python (Django + Django REST Framework), RabbitMQ, EKS    | Concurrent processing, event-driven scaling, and container orchestration. |
 | **Resilience**         | RabbitMQ, Multi-AZ Databases    | Fault isolation and retry-based workflows.                                |
 | **Security**           | JWT, bcrypt, TLS, IAM           | End-to-end protection and fine-grained access control.                    |
 | **Availability**       | AWS ECS/EKS + S3 + Redis        | Cloud-native redundancy and caching.                                      |
