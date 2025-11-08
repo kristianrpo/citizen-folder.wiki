@@ -585,30 +585,6 @@ This use case describes how a citizen authenticates a document through the Authe
 
 ---
 
-## **1. Architectural Decision (AD)**
-
-The *Carpeta Ciudadana* system adopts a **cloud-native microservices architecture**, deployed on **AWS**, using a combination of **containerized services**, **event-driven communication**, and **managed cloud storage** solutions.
-The main architectural decision is to **decompose the platform into independently deployable services** — Authentication, Document Management, and External Connectivity — that interact through REST APIs and an event bus (RabbitMQ).
-
-This decision enables **scalability, resilience, and modularity**, while leveraging **cloud elasticity** and **DevOps automation** (CI/CD, observability, and autoscaling).
-
----
-
-## **2. Impacts and Implications**
-
-| **Aspect**                    | **Implication**                                                                                                                                                      |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Technology Stack**          | Requires integration of multiple technologies: Go (Gin), TypeScript (Bun/Elysia), Next.js, PostgreSQL, Redis, RabbitMQ, MinIO/S3, Prometheus, and Grafana.           |
-| **Deployment Model**          | Microservices deployed as **Docker containers** managed via **ECS** or **Kubernetes (EKS)**. Each service has its own lifecycle, scaling policy, and CI/CD pipeline. |
-| **Scalability**               | Horizontal scaling supported per service; asynchronous events allow elasticity in high-load scenarios (e.g., massive document uploads).                              |
-| **Cost**                      | Modular deployment enables cost optimization (scale down idle services). However, multi-service monitoring, data storage (S3), and network usage may increase costs. |
-| **Support & Maintainability** | Each microservice can be maintained, versioned, and updated independently. Requires strong observability, distributed logging, and configuration management.         |
-| **Security**                  | Fine-grained IAM policies, TLS for all connections, and strict JWT-based identity management. Sensitive data (passwords, hashes) stored securely (hashed/salted).    |
-| **Resilience**                | Retry policies, message queues, and multi-AZ (Availability Zone) deployment ensure fault tolerance.                                                                  |
-| **DevOps Tooling**            | Requires centralized monitoring and CI/CD pipelines (e.g., GitHub Actions + AWS CodePipeline).                                                                       |
-
----
-
 ## **3. Problem & Constraints**
 
 ### **3.1. Problem**
