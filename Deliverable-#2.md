@@ -744,7 +744,7 @@ This design guarantees **high availability**, **secure isolation**, **dynamic sc
 
 ---
 
-# **5 Architectural Decision (AD)**
+# **5. Architectural Decision (AD)**
 
 The _Carpeta Ciudadana_ system adopts a **cloud-native microservices architecture**, deployed on **AWS**, using a combination of **containerized services**, **event-driven communication**, and **managed cloud storage** solutions.  
 The main architectural decision is to **decompose the platform into independently deployable services** — Authentication, Document Management, and External Connectivity — that interact through REST APIs and an event bus (RabbitMQ).
