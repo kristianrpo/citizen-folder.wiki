@@ -551,8 +551,8 @@ At the top, the **Web UI** (Next.js + TypeScript + TailwindCSS) interacts throug
 The core business services — **Authentication & Identity** and **Documents Management** — are both implemented in **Go using the Gin framework**, exposing REST endpoints for user management and document operations.  
 These services use a mix of **PostgreSQL**, **Redis**, **DynamoDB**, and **MinIO/S3** for persistence, combining relational, NoSQL, and object storage approaches.
 
-An **External Connectivity Service** (TypeScript + Bun + Elysia) handles integrations with external registries and authentication entities.  
-All services emit and consume domain events through **RabbitMQ**, ensuring loose coupling and scalability.
+An **External Connectivity Service** built with Django manages integrations with external registries and third-party authentication entities.
+It exposes secure REST endpoints through **Django REST Framework (DRF)**, handles asynchronous tasks via Celery and RabbitMQ, and provides robust data validation and admin management capabilities out of the box.
 
 For observability, **Prometheus** collects metrics from all services, **Grafana** visualizes them, and **Alertmanager** handles automated alerts.  
 This setup provides a full monitoring and health-tracking pipeline across all components.
