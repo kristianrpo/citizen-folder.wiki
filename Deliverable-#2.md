@@ -559,7 +559,7 @@ This setup provides a full monitoring and health-tracking pipeline across all co
 
 ![COMPONENTES TECNICOS](https://github.com/user-attachments/assets/aeeafe91-9c2b-4966-a556-1c84fe01220b)
 
-
+[Click here to deltak diagram](https://drive.google.com/file/d/11v417xsJZ-LIxE0Y8L6mH4JjhcEdrNi0/view?usp=sharing)
 
 # 3. Sequence diagrams
 
