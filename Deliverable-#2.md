@@ -557,7 +557,7 @@ It exposes secure REST endpoints through **Django REST Framework (DRF)**, handle
 For observability, **Prometheus** collects metrics from all services, **Grafana** visualizes them, and **Alertmanager** handles automated alerts.  
 This setup provides a full monitoring and health-tracking pipeline across all components.
 
-![COMPONENTES TECNICOS](https://github.com/user-attachments/assets/ac5be63e-9a94-4602-b42e-4d9f43cad302)
+![COMPONENTES TECNICOS](https://github.com/user-attachments/assets/aeeafe91-9c2b-4966-a556-1c84fe01220b)
 
 
 
