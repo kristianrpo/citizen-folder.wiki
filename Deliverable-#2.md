@@ -585,17 +585,17 @@ This use case describes how a citizen authenticates a document through the Authe
 
 ---
 
-## **3. Problem & Constraints**
+## **3.4. Problem & Constraints**
 
-### **3.1. Problem**
+### **3.4.1. Problem**
 
 The system must provide a **secure, scalable, and reliable** citizen-facing platform for document management and authentication, capable of handling millions of users while ensuring data integrity, national uniqueness, and high availability.
 
-### **3.2. Context**
+### **3.4.2. Context**
 
 The platform is a **cloud-hosted government service** that integrates with national systems (Central Registry and Authentication Entity). It must comply with **security standards**, support **24/7 availability**, and integrate multiple **data storage** and **external services**.
 
-### **3.3. Scope**
+### **3.4.3. Scope**
 
 The architecture covers:
 
@@ -605,7 +605,7 @@ The architecture covers:
 * Monitoring, auditing, and alerting mechanisms.
 * Scalable and resilient deployment in the cloud.
 
-### **3.4. Constraints**
+### **3.4.4. Constraints**
 
 * **Security Compliance:** Must follow government data protection and identity verification standards (e.g., MinTIC, ISO 27001).
 * **Integration:** Must interoperate with legacy external systems using REST APIs.
@@ -614,7 +614,7 @@ The architecture covers:
 * **Storage Limits:** Object storage for documents (up to X MB per file) and metadata stored relationally.
 * **Budget:** Must optimize cloud resource use to control operational costs.
 
-### **3.5. Assumptions**
+### **3.4.5. Assumptions**
 
 * AWS infrastructure available with IAM, S3, RDS (PostgreSQL), and RabbitMQ (Amazon MQ).
 * External entities provide stable APIs with authentication and retry support.
