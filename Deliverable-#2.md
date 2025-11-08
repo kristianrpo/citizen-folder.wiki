@@ -557,9 +557,9 @@ It exposes secure REST endpoints through **Django REST Framework (DRF)**, handle
 For observability, **Prometheus** collects metrics from all services, **Grafana** visualizes them, and **Alertmanager** handles automated alerts.  
 This setup provides a full monitoring and health-tracking pipeline across all components.
 
-![COMPONENTES TECNICOS](https://github.com/user-attachments/assets/aeeafe91-9c2b-4966-a556-1c84fe01220b)
+![COMPONENTES TECNICOS](https://github.com/user-attachments/assets/e68f1794-666c-4fd3-a4fc-bf7c2f6068ff)
 
-[Click here to deltak diagram](https://drive.google.com/file/d/11v417xsJZ-LIxE0Y8L6mH4JjhcEdrNi0/view?usp=sharing)
+[Click here to detail diagram](https://drive.google.com/file/d/11v417xsJZ-LIxE0Y8L6mH4JjhcEdrNi0/view?usp=sharing)
 
 # 3. Sequence diagrams
 
